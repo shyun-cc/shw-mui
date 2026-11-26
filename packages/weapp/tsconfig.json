@@ -1,0 +1,1 @@
+{ "extends": "../../tsconfig.base.json", "compilerOptions": { "outDir": "miniprogram_dist", "rootDir": "src", "module": "CommonJS", "moduleResolution": "Node10", "verbatimModuleSyntax": false, "declaration": false, "lib": ["ES2020"], "types": ["miniprogram-api-typings"] }, "include": ["src"] }

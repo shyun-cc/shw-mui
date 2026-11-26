@@ -1,0 +1,33 @@
+<view class="shw-list-picker {{labelInline ? 'shw-list-picker--inline' : ''}} shw-list-picker--card {{disabled ? 'shw-list-picker--disabled' : ''}} custom-class">
+  <view wx:if="{{label && !labelInline}}" class="shw-list-picker__label">{{label}}</view>
+  <view class="shw-list-picker__trigger" bindtap="open">
+    <text wx:if="{{label && labelInline}}" class="shw-list-picker__inline-label">{{label}}</text>
+    <text class="shw-list-picker__value {{display ? '' : 'shw-list-picker__value--placeholder'}}">{{display || placeholder}}</text>
+    <view wx:if="{{clearable && display && !disabled}}" class="shw-list-picker__icon shw-list-picker__clear" catchtap="clear"><shw-icon name="close" /></view>
+    <view wx:else class="shw-list-picker__icon"><shw-icon name="{{arrowIcon}}" custom-class="shw-list-picker__arrow" /></view>
+  </view>
+  <shw-popup portal-style="{{portalStyle}}" custom-style="--shw-surface: var(--shw-surface-elevated)" show="{{show}}" position="bottom" round z-index="{{zIndex}}" safe-area-inset-bottom="{{safeAreaInsetBottom}}" bind:close="onPopupClose">
+    <view class="shw-list-picker__panel">
+      <view class="shw-list-picker__head">{{title}}</view>
+      <view class="shw-list-picker__search"><shw-input value="{{keyword}}" left-icon="search" placeholder="搜索" clearable clear-icon="close" custom-class="shw-list-picker__search-input" bind:input="onKeyword" /></view>
+      <scroll-view scroll-y enhanced show-scrollbar="{{false}}" class="shw-list-picker__list">
+        <view wx:if="{{loading}}" class="shw-list-picker__empty"><shw-loading size="16">加载中…</shw-loading></view>
+        <view wx:elif="{{error}}" class="shw-list-picker__empty shw-remote-picker__retry" bindtap="retry">加载失败，点击重试</view>
+        <block wx:else>
+          <view wx:for="{{options}}" wx:key="id" class="shw-list-picker__item {{draft === item.id ? 'shw-list-picker__item--active' : ''}}" hover-class="shw-list-picker__item--hover" hover-stay-time="80" data-id="{{item.id}}" bindtap="pick">
+            <view class="shw-list-picker__text">
+              <view>{{item[labelKey]}}</view>
+              <view wx:if="{{subLabelKey && item[subLabelKey]}}" class="shw-list-picker__sub">{{item[subLabelKey]}}</view>
+            </view>
+            <shw-icon wx:if="{{draft === item.id}}" name="check" custom-class="shw-list-picker__check" />
+          </view>
+          <view wx:if="{{!options.length}}" class="shw-list-picker__empty">{{keyword ? (noMatchText || '暂无匹配项') : (emptyText || '暂无数据')}}</view>
+        </block>
+      </scroll-view>
+      <view class="shw-list-picker__footer">
+        <shw-button wx:if="{{showCancel}}" custom-class="shw-list-picker__btn shw-list-picker__btn--cancel" text="{{cancelText}}" bind:click="cancel" />
+        <shw-button custom-class="shw-list-picker__btn" type="primary" text="{{confirmText}}" disabled="{{draft === null || draft === undefined}}" bind:click="confirm" />
+      </view>
+    </view>
+  </shw-popup>
+</view>

@@ -1,0 +1,15 @@
+
+.shw-radio { display: inline-flex; align-items: center; gap: var(--shw-space-sm); padding: 0; margin: 0; border: 0; background: transparent; color: var(--shw-text-primary); font: inherit; font-size: var(--shw-font-size-md); text-align: left; cursor: pointer; }
+.shw-radio__body { flex: 1; min-width: 0; }
+.shw-radio__description { display: block; color: var(--shw-text-secondary); font-size: var(--shw-font-size-sm); margin-top: var(--shw-space-xs); }
+.shw-radio__mark { display: inline-flex; align-items: center; justify-content: center; flex: none; box-sizing: border-box; width: var(--shw-font-size-xl); height: var(--shw-font-size-xl); border: 1px solid var(--shw-radio-border-color, var(--shw-text-disabled)); border-radius: var(--shw-radius-round); }
+.shw-radio--checked .shw-radio__mark { background: var(--shw-primary); border-color: var(--shw-primary); color: var(--shw-text-on-primary); }
+.shw-radio--chip, .shw-radio--card { padding: var(--shw-space-sm) var(--shw-space-md); border: 1px solid var(--shw-border); border-radius: var(--shw-radius); background: var(--shw-surface); }
+.shw-radio--chip { border-radius: var(--shw-radius-round); }
+.shw-radio--cell { padding: var(--shw-space-md); border-bottom: 1px solid var(--shw-divider); background: var(--shw-surface); }
+.shw-radio--checked { color: var(--shw-primary); }
+.shw-radio--checked.shw-radio--chip, .shw-radio--checked.shw-radio--card { border-color: var(--shw-primary); background: var(--shw-primary-light); }
+.shw-radio--disabled { opacity: 0.5; cursor: default; }
+
+.shw-radio--button { box-sizing: border-box; min-width: 0; min-height: var(--shw-radio-button-height, calc(var(--shw-space) * 9)); justify-content: center; text-align: center; white-space: normal; overflow-wrap: anywhere; word-break: break-word; padding: var(--shw-radio-button-padding, var(--shw-space-xs) var(--shw-space-sm)); border: 1px solid var(--shw-radio-button-border-color, var(--shw-text-disabled)); border-radius: var(--shw-radio-button-radius, var(--shw-radio-button-shape-radius, var(--shw-radius-round))); background: var(--shw-surface); color: var(--shw-text-secondary); font-size: var(--shw-radio-button-font-size, calc(var(--shw-font-size-sm) + 1px)); }
+.shw-radio--button.shw-radio--checked { border-color: var(--shw-primary); color: var(--shw-primary); background: var(--shw-primary-light); }

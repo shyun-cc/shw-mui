@@ -1,0 +1,15 @@
+/* 列表卡片为页面内容（组件库暂无列表卡片组件），两端演示尺寸一致 */
+.pg-list { padding: 0 var(--shw-space-lg) var(--shw-space-md); }
+.pg-list__empty { padding-top: calc(var(--shw-space) * 20); }
+.pg-card {
+  display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: calc(var(--shw-space) * 2.5);
+  padding: calc(var(--shw-space) * 3.5); border-radius: var(--shw-radius); background: var(--shw-surface); box-shadow: var(--shw-shadow);
+}
+.pg-card--hover { background: var(--shw-bg-secondary); }
+.pg-card__left { display: flex; flex: 1; align-items: center; gap: calc(var(--shw-space) * 2.25); min-width: 0; }
+.pg-card__text { display: flex; flex-direction: column; gap: var(--shw-space-xs); min-width: 0; }
+.pg-card__name { color: var(--shw-text-primary); font-size: calc(var(--shw-font-size-md) + 1px); font-weight: var(--shw-font-weight-bold); }
+.pg-card__code { overflow: hidden; color: var(--shw-text-hint); font-family: Menlo, monospace; font-size: calc(var(--shw-font-size-sm) + 1px); white-space: nowrap; text-overflow: ellipsis; }
+.pg-card__sep { margin: 0 var(--shw-space-xs); }
+.pg-card__right { display: flex; flex-direction: column; align-items: flex-end; gap: var(--shw-space-md); }
+.pg-card__arrow { color: var(--shw-text-hint); }

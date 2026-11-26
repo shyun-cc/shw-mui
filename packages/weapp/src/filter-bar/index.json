@@ -1,0 +1,8 @@
+{
+  "component": true,
+  "usingComponents": {
+    "shw-icon": "../icon/index",
+    "shw-button": "../button/index",
+    "shw-badge": "../badge/index"
+  }
+}

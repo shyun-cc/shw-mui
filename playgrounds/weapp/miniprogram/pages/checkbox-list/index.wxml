@@ -1,0 +1,22 @@
+<page-meta page-style="{{themeStyle}}" />
+<shw-layout title="Checkbox 列表" lock-viewport="{{true}}" back-fallback-url="/pages/home/index">
+  <shw-content-layout>
+    <view class="pg-checkbox-list">
+      <shw-section title="列表多选">
+        <view class="pg-checkbox-list__toolbar">
+          <shw-checkbox value="{{allSelected}}" indeterminate="{{mixed}}" aria-label="全选可选项目" bind:change="onSelectAll">全选</shw-checkbox>
+          <text class="pg-checkbox-list__count">已选 {{selectedCount}} / {{enabledCount}} 项</text>
+        </view>
+        <view wx:for="{{items}}" wx:key="id" class="pg-checkbox-list__row">
+          <shw-checkbox value="{{item.selected}}" disabled="{{item.disabled}}" aria-label="{{item.title}}" data-id="{{item.id}}" bind:change="onItemChange">
+            <view class="pg-checkbox-list__text">
+              <text class="pg-checkbox-list__title">{{item.title}}</text>
+              <text class="pg-checkbox-list__description">{{item.description}}</text>
+            </view>
+          </shw-checkbox>
+        </view>
+      </shw-section>
+      <view class="pg-checkbox-list__hint">点击行首标记或文字切换选择；全选仅包含可选项目。</view>
+    </view>
+  </shw-content-layout>
+</shw-layout>

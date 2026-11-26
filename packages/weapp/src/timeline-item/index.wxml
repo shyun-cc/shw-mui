@@ -1,0 +1,4 @@
+<view class="shw-timeline-item shw-timeline-item--{{status}}">
+ <view wx:if="{{!last}}" class="shw-timeline-item__line" /><view class="shw-timeline-item__dot" style="{{dotColor ? 'background:' + dotColor : ''}}" />
+ <view wx:if="{{time}}" class="shw-timeline-item__time">{{time}}</view><view class="shw-timeline-item__content"><slot /></view>
+</view>

@@ -1,0 +1,7 @@
+<view class="shw-swiper" style="{{style}}">
+ <swiper style="height:100%" autoplay="{{autoplay && images.length > 1}}" interval="{{interval < 500 ? 500 : interval}}" duration="{{duration < 0 ? 0 : duration}}" circular="{{circular}}" current="{{current}}" bindchange="change">
+  <swiper-item wx:for="{{images}}" wx:key="index"><view class="shw-swiper__content" data-index="{{index}}" bindtap="click"><slot wx:if="{{useItemSlot}}" name="item-{{index}}" /><image wx:elif="{{item.src}}" src="{{item.src}}" mode="aspectFill" class="shw-swiper__image" /></view></swiper-item>
+ </swiper>
+ <view wx:if="{{indicator === 'dots' && images.length}}" class="shw-swiper__dots"><view wx:for="{{images}}" wx:key="index" class="shw-swiper__dot {{current === index ? 'shw-swiper__dot--active' : ''}}" data-index="{{index}}" catchtap="select" /></view>
+ <view wx:if="{{indicator === 'counter' && images.length}}" class="shw-swiper__counter">{{current + 1}}/{{images.length}}</view>
+</view>

@@ -1,0 +1,1 @@
+<view class="shw-action-bar {{safeAreaInsetBottom ? 'shw-action-bar--safe' : ''}}"><view class="shw-action-bar__body"><slot /></view></view>

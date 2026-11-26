@@ -1,0 +1,24 @@
+<page-meta page-style="{{themeStyle}}" />
+<shw-layout title="工作台" show-back="{{false}}" lock-viewport="{{true}}">
+  <scroll-view scroll-y class="pg-home">
+    <view class="pg-home__inner">
+      <shw-section title="外观">
+        <view class="pg-home__theme">
+          <view class="pg-home__label">色调</view>
+          <shw-radio-group type="button" columns="{{tones.length}}" options="{{tones}}" value="{{tone}}" bind:change="onTone" />
+          <view class="pg-home__label">模式</view>
+          <shw-radio-group type="button" columns="{{modes.length}}" options="{{modes}}" value="{{mode}}" bind:change="onMode" />
+        </view>
+      </shw-section>
+
+      <shw-section wx:for="{{groups}}" wx:for-item="group" wx:key="title" title="{{group.title}}">
+        <shw-grid column="{{4}}" border="{{false}}" clickable>
+          <shw-grid-item wx:for="{{group.items}}" wx:key="text" text="{{item.text}}" use-icon-slot data-url="{{item.url}}" bind:click="open">
+            <view slot="icon" class="pg-home__icon"><shw-icon wx:if="{{item.icon}}" name="{{item.icon}}" /><text wx:else>{{item.mark}}</text></view>
+          </shw-grid-item>
+        </shw-grid>
+      </shw-section>
+    </view>
+  </scroll-view>
+</shw-layout>
+<shw-feedback-host />

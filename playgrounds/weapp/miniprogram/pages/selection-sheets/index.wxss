@@ -1,0 +1,4 @@
+.pg-selection { padding-top: var(--shw-space-md); }
+.pg-selection__hint { padding: 0 var(--shw-space-lg) var(--shw-space-sm); color: var(--shw-text-secondary); font-size: var(--shw-font-size-sm); }
+.pg-selection__body { padding: var(--shw-space-sm) var(--shw-space-lg) var(--shw-space-md); }
+.pg-selection__result { margin: var(--shw-space-sm) 0 var(--shw-space-md); color: var(--shw-text-secondary); font-size: var(--shw-font-size-sm); overflow-wrap: anywhere; }

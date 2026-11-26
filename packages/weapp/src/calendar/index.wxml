@@ -1,0 +1,36 @@
+<view class="shw-list-picker {{labelInline ? 'shw-list-picker--inline' : ''}} shw-list-picker--card {{disabled ? 'shw-list-picker--disabled' : ''}} custom-class">
+  <view wx:if="{{label && !labelInline}}" class="shw-list-picker__label">{{label}}</view>
+  <view class="shw-list-picker__trigger" bindtap="open">
+    <text wx:if="{{label && labelInline}}" class="shw-list-picker__inline-label">{{label}}</text>
+    <text class="shw-list-picker__value {{display ? '' : 'shw-list-picker__value--placeholder'}}">{{display || placeholder}}</text>
+    <view wx:if="{{clearable && value && !disabled}}" class="shw-list-picker__icon shw-list-picker__clear" catchtap="clear"><shw-icon name="close" /></view>
+    <view wx:else class="shw-list-picker__icon"><shw-icon name="{{arrowIcon}}" custom-class="shw-list-picker__arrow" /></view>
+  </view>
+  <shw-popup portal-style="{{portalStyle}}" custom-style="--shw-surface: var(--shw-surface-elevated)" show="{{show}}" position="bottom" round z-index="{{zIndex}}" bind:close="onClose">
+    <view class="shw-list-picker__panel">
+      <view class="shw-list-picker__head">{{title}}</view>
+      <shw-calendar-panel id="panel" day-info="{{dayInfo}}" range-start-text="{{rangeStartText}}" range-end-text="{{rangeEndText}}" selected="{{temp}}" min-date="{{minDate}}" max-date="{{maxDate}}" bind:select="onSelect" />
+      <view wx:if="{{time}}" class="shw-calendar__time">
+        <button class="shw-calendar__time-open" hover-class="shw-calendar__time-open--hover" disabled="{{disabled}}" aria-label="时间 {{timeText}}，选择时间" bindtap="openTime">
+          <text class="shw-calendar__time-label">时间</text>
+          <text class="shw-calendar__time-value">{{timeText}}</text>
+          <view class="shw-calendar__time-arrow"><shw-icon name="arrow-right" /></view>
+        </button>
+      </view>
+      <view class="shw-list-picker__footer">
+        <shw-button custom-class="shw-list-picker__btn shw-list-picker__btn--cancel" text="取消" bind:click="onClose" />
+        <shw-button custom-class="shw-list-picker__btn" type="primary" text="确定" disabled="{{!temp || disabled}}" bind:click="confirm" />
+      </view>
+    </view>
+  </shw-popup>
+  <shw-popup portal-style="{{portalStyle}}" custom-style="--shw-surface: var(--shw-surface-elevated)" show="{{timeShow}}" position="bottom" round z-index="{{zIndex + 1}}" bind:close="closeTime">
+    <view class="shw-list-picker__panel">
+      <view class="shw-list-picker__head">选择时间</view>
+      <shw-picker wx:if="{{timeShow}}" columns="{{timeColumns}}" value="{{timeDraft}}" column-labels="{{timeColumnLabels}}" show-toolbar="{{false}}" visible-option-num="{{6}}" readonly="{{disabled}}" bind:change="onTimeChange" />
+      <view class="shw-list-picker__footer">
+        <shw-button custom-class="shw-list-picker__btn shw-list-picker__btn--cancel" text="取消" bind:click="closeTime" />
+        <shw-button custom-class="shw-list-picker__btn" type="primary" text="确定" disabled="{{disabled}}" bind:click="confirmTime" />
+      </view>
+    </view>
+  </shw-popup>
+</view>

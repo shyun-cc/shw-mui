@@ -1,0 +1,35 @@
+<button
+  class="{{cls}} custom-class"
+  style="{{style}}"
+  hover-class="{{disabled || loading ? '' : 'shw-button--active'}}"
+  hover-stay-time="70"
+  disabled="{{disabled}}"
+  form-type="{{formType}}"
+  open-type="{{disabled || loading ? '' : openType}}"
+  phone-number-no-quota-toast="{{phoneNumberNoQuotaToast}}"
+  session-from="{{sessionFrom}}"
+  send-message-title="{{sendMessageTitle}}"
+  send-message-path="{{sendMessagePath}}"
+  send-message-img="{{sendMessageImg}}"
+  show-message-card="{{showMessageCard}}"
+  app-parameter="{{appParameter}}"
+  lang="{{lang}}"
+  bindgetphonenumber="ongetphonenumber"
+  bindgetrealtimephonenumber="ongetrealtimephonenumber"
+  bindgetuserinfo="ongetuserinfo"
+  bindcontact="oncontact"
+  bindchooseavatar="onchooseavatar"
+  bindopensetting="onopensetting"
+  bindlaunchapp="onlaunchapp"
+  binderror="onerror"
+  bindagreeprivacyauthorization="onagreeprivacyauthorization"
+  bindtap="onTap"
+>
+  <view class="shw-button__content" style="{{variant === 'text' ? 'color:inherit' : ''}}">
+    <shw-loading wx:if="{{loading}}" custom-class="shw-button__loading" type="{{loadingType}}" size="1.2em" color="currentColor" />
+    <shw-icon wx:elif="{{icon && iconPosition === 'left'}}" custom-class="shw-button__icon" name="{{icon}}" />
+    <text wx:if="{{loading && loadingText}}" class="shw-button__text">{{loadingText}}</text>
+    <view wx:else class="shw-button__text"><slot />{{text}}</view>
+    <shw-icon wx:if="{{!loading && icon && iconPosition === 'right'}}" custom-class="shw-button__icon shw-button__icon--right" name="{{icon}}" />
+  </view>
+</button>

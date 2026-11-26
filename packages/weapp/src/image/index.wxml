@@ -1,0 +1,5 @@
+<view class="shw-image" style="{{style}}" bindtap="click">
+ <image wx:if="{{src && phase !== 'error'}}" src="{{src}}" mode="{{mode}}" lazy-load="{{lazy}}" class="shw-image__media" style="opacity:{{phase === 'loaded' ? 1 : 0}}" bindload="loaded" binderror="failed" />
+ <view wx:if="{{phase === 'loading' && showLoading}}" class="shw-image__placeholder"><image wx:if="{{(loadingSrc || defaults.loadingSrc) && !loadingFailed}}" src="{{loadingSrc || defaults.loadingSrc}}" mode="aspectFit" class="shw-image__media" binderror="loadingError" /><shw-loading wx:else /></view>
+ <view wx:if="{{phase === 'error' && showError}}" class="shw-image__placeholder"><image wx:if="{{(errorSrc || defaults.errorSrc) && !fallbackFailed}}" src="{{errorSrc || defaults.errorSrc}}" mode="aspectFit" class="shw-image__media" binderror="fallbackError" /><shw-icon wx:else name="fail" /></view>
+</view>

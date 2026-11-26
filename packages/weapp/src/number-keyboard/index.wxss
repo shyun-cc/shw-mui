@@ -1,0 +1,17 @@
+.shw-number-keyboard { padding: var(--shw-number-keyboard-padding, var(--shw-space-md)); }
+.shw-number-keyboard__head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--shw-space-sm); }
+.shw-number-keyboard__heading { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.shw-number-keyboard__title { overflow: hidden; color: var(--shw-text-primary); font-size: var(--shw-font-size-lg); font-weight: var(--shw-font-weight-bold); white-space: nowrap; text-overflow: ellipsis; }
+.shw-number-keyboard__description { margin-top: var(--shw-space-xxs); color: var(--shw-text-hint); font-size: var(--shw-font-size-sm); }
+.shw-number-keyboard__close { flex: none; }
+.shw-number-keyboard__display { display: flex; flex-direction: column; margin: var(--shw-space-sm) 0; padding: var(--shw-space-sm) var(--shw-space-md); border: 1px solid var(--shw-primary); border-radius: var(--shw-radius); background: var(--shw-surface); }
+.shw-number-keyboard__display--error { border-color: var(--shw-error); }
+.shw-number-keyboard__value { min-height: var(--shw-control-height-xs); color: var(--shw-text-primary); font-size: var(--shw-font-size-xxl); font-weight: var(--shw-font-weight-bold); line-height: 1.4; word-break: break-all; }
+.shw-number-keyboard__value--placeholder { color: var(--shw-text-disabled); font-weight: var(--shw-font-weight-regular); }
+.shw-number-keyboard__error { margin-top: var(--shw-space-xxs); color: var(--shw-error); font-size: var(--shw-font-size-sm); }
+.shw-number-keyboard__keys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--shw-number-keyboard-gap, var(--shw-space-sm)); }
+.shw-number-keyboard__key-cell { min-width: 0; min-height: var(--shw-number-keyboard-key-height, var(--shw-control-height-lg)); }
+.shw-number-keyboard__key { width: 100%; height: var(--shw-number-keyboard-key-height, var(--shw-control-height-lg)); padding: 0; font-size: var(--shw-number-keyboard-key-font-size, var(--shw-font-size-xxl)); }
+.shw-number-keyboard__key--function { font-size: var(--shw-font-size-lg); }
+.shw-number-keyboard__footer { margin-top: var(--shw-space-sm); }
+.shw-number-keyboard__actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--shw-number-keyboard-gap, var(--shw-space-sm)); }

@@ -1,0 +1,11 @@
+.shw-layout { display: flex; flex-direction: column; box-sizing: border-box; background: var(--shw-bg); }
+.shw-layout--full { min-height: 100vh; }
+.shw-layout--lock { height: 100vh; overflow: hidden; }
+.shw-layout__head { flex: none; }
+/* 仅锁定视口时头部固定；普通页面导航随页面滚动（规格 lockViewport） */
+.shw-layout--lock .shw-layout__head { position: sticky; top: 0; z-index: 10; }
+.shw-layout__content { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+/* 非锁定的正常态内容区为普通块级容器：子元素外边距按常规折叠；状态视图仍用弹性布局撑满居中 */
+.shw-layout--ok:not(.shw-layout--lock) .shw-layout__content { display: block; }
+.shw-layout--lock .shw-layout__content { overflow-y: auto; }
+.shw-layout__footer { flex: none; position: sticky; bottom: 0; z-index: 10; }

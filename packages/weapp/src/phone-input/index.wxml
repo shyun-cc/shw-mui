@@ -1,0 +1,10 @@
+<shw-input value="{{text}}" type="{{type}}" placeholder="{{placeholder}}" input-align="{{inputAlign}}"
+  disabled="{{disabled}}" readonly="{{readonly}}" size="{{size}}"
+  left-icon="{{leftIcon}}" right-icon="{{rightIcon}}" clearable="{{clearable}}" clear-icon="{{clearIcon}}"
+  clear-trigger="{{clearTrigger}}" show-password="{{showPassword}}" rows="{{rows}}" autosize="{{autosize}}"
+  error="{{error}}" error-message="{{errorMessage}}" error-message-align="{{errorMessageAlign}}"
+  maxlength="{{-1}}" custom-class="custom-class"
+  bind:input="onInput" bind:confirm="onConfirm" bind:focus="onFocus" bind:blur="onBlur" bind:clear="onClear"
+  bind:clickInput="onClickInput" bind:clickLeftIcon="onClickLeft" bind:clickRightIcon="onClickRight">
+  <slot name="left-icon" slot="left-icon" /><slot name="right-icon" slot="right-icon" />
+</shw-input>

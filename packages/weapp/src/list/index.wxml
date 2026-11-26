@@ -1,0 +1,27 @@
+<scroll-view
+  class="shw-list custom-class" scroll-y enhanced
+  refresher-enabled="{{!refreshDisabled}}" refresher-default-style="none" refresher-background="transparent"
+  refresher-threshold="{{threshold}}" refresher-triggered="{{refreshing}}"
+  lower-threshold="{{offset}}" bindscrolltolower="onLower"
+  bindrefresherpulling="onPulling" bindrefresherrefresh="onRefresh" bindrefresherrestore="onRestore" bindrefresherabort="onRestore"
+>
+  <view slot="refresher" class="shw-list__head">
+    <shw-loading wx:if="{{refreshing}}" size="16">{{refreshingText}}</shw-loading>
+    <text wx:else>{{pulled ? loosingText : pullingText}}</text>
+  </view>
+  <view class="shw-list__track" style="{{boxHeight ? 'min-height: ' + boxHeight + 'px' : ''}}">
+    <view class="shw-list__header"><slot name="header" /></view>
+    <view wx:if="{{empty}}" class="shw-list__empty">
+      <slot wx:if="{{useEmptySlot}}" name="empty" />
+      <shw-empty wx:else description="{{emptyText}}" />
+    </view>
+    <view wx:else class="shw-list__body">
+      <slot />
+      <view wx:if="{{loading || error || !finished || finishedText}}" class="shw-list__foot">
+        <shw-loading wx:if="{{loading}}" size="16">{{loadingText}}</shw-loading>
+        <text wx:elif="{{error}}" bindtap="retry">{{errorText}}</text>
+        <text wx:elif="{{finished}}">{{finishedText}}</text>
+      </view>
+    </view>
+  </view>
+</scroll-view>

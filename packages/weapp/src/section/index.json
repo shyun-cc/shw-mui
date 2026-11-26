@@ -1,0 +1,1 @@
+{ "component": true, "usingComponents": { "shw-notice-bar": "../notice-bar/index" } }

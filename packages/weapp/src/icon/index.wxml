@@ -1,0 +1,1 @@
+<text class="shw-icon {{cls}} custom-class" style="{{style}}" bindtap="onTap"></text>

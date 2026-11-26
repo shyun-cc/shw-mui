@@ -1,0 +1,5 @@
+<view wx:if="{{!standalone}}" class="shw-badge__wrapper custom-class">
+  <slot />
+  <view wx:if="{{visible}}" class="shw-badge shw-badge--fixed {{dot ? 'shw-badge--dot' : ''}}" style="{{color ? 'background:' + color : ''}}">{{dot ? '' : text}}</view>
+</view>
+<view wx:elif="{{visible}}" class="shw-badge custom-class {{dot ? 'shw-badge--dot' : ''}}" style="{{color ? 'background:' + color : ''}}">{{dot ? '' : text}}</view>

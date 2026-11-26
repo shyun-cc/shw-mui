@@ -1,0 +1,5 @@
+<view class="shw-radio shw-radio--{{type}} {{checked ? 'shw-radio--checked' : ''}} {{isDisabled ? 'shw-radio--disabled' : ''}}" bindtap="select" aria-role="radio" aria-checked="{{checked}}" aria-disabled="{{isDisabled}}">
+ <view wx:if="{{type === 'default'}}" class="shw-radio__mark"><shw-icon wx:if="{{checked}}" name="check" /></view>
+ <view class="shw-radio__body"><slot />{{label}}<view wx:if="{{description}}" class="shw-radio__description">{{description}}</view></view>
+ <shw-icon wx:if="{{checked && (type === 'cell' || type === 'card')}}" name="check" />
+</view>

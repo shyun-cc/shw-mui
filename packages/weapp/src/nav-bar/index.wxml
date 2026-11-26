@@ -1,0 +1,12 @@
+<view class="shw-nav-bar {{border ? 'shw-nav-bar--border' : ''}} {{fixed ? 'shw-nav-bar--fixed' : ''}} custom-class" style="{{fixed ? 'z-index: ' + zIndex + ';' : ''}} {{capsule && capsuleWidth ? 'padding-right: ' + capsuleWidth + 'px;' : ''}} {{customStyle}}">
+  <view class="shw-nav-bar__left" bindtap="onLeft">
+    <view wx:if="{{leftArrow}}" class="shw-nav-bar__arrow shw-nav-bar__arrow--{{leftArrowShape}}"><shw-icon name="{{leftArrowIcon}}" /></view>
+    <text wx:if="{{leftText}}" class="shw-nav-bar__text">{{leftText}}</text>
+    <slot name="left" />
+  </view>
+  <view class="shw-nav-bar__title" style="{{titleStyle}}">{{title}}<slot name="title" /></view>
+  <view class="shw-nav-bar__right" bindtap="onRight">
+    <text wx:if="{{rightText}}" class="shw-nav-bar__text">{{rightText}}</text>
+    <slot name="right" />
+  </view>
+</view>

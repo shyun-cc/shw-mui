@@ -1,0 +1,6 @@
+<view class="shw-cell {{isLink ? 'shw-cell--link' : ''}} {{border ? 'shw-cell--border' : ''}} custom-class" style="{{customStyle}}" bindtap="click">
+  <slot wx:if="{{useIconSlot}}" name="icon" /><shw-icon wx:elif="{{icon}}" name="{{icon}}" />
+  <view class="shw-cell__title {{titleWidth !== '' ? 'shw-cell__title--fixed' : ''}}" style="{{titleStyle}}"><slot wx:if="{{useTitleSlot}}" name="title" /><text wx:else>{{title}}</text><view wx:if="{{label}}" class="shw-cell__label">{{label}}</view></view>
+  <view class="shw-cell__value"><view wx:if="{{copyable}}" class="shw-cell__copy" catchtap="copy"><slot wx:if="{{useValueSlot}}" name="value" /><text wx:else>{{value}}</text></view><block wx:else><slot wx:if="{{useValueSlot}}" name="value" /><text wx:else>{{value}}</text></block></view>
+  <view class="shw-cell__arrow"><slot wx:if="{{useRightIconSlot}}" name="right-icon" /><shw-icon wx:elif="{{isLink}}" name="arrow-right" /></view>
+</view>

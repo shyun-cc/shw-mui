@@ -1,0 +1,46 @@
+<page-meta page-style="{{themeStyle}}" />
+<shw-layout title="楼栋管理" lock-viewport="{{true}}" back-fallback-url="/pages/home/index">
+  <shw-content-layout use-header-slot="{{true}}" use-footer-slot="{{true}}">
+    <view slot="header">
+      <shw-search-bar value="{{keyword}}" placeholder="搜索楼栋名称" bind:change="onKeyword" bind:search="onSearch" bind:clear="onSearch" />
+      <shw-filter-bar sort-options="{{sorts}}" sort-value="{{sort}}" active="{{filterActive}}" bind:sortChange="onSort" bind:filter="openFilter" />
+    </view>
+
+    <view class="pg-list">
+      <view wx:if="{{!list.length}}" class="pg-list__empty"><shw-empty icon="empty" description="{{keyword ? '未找到匹配的楼栋' : '暂无楼栋'}}" /></view>
+      <view wx:for="{{list}}" wx:key="id" class="pg-card" hover-class="pg-card--hover" data-id="{{item.id}}" bindtap="toDetail">
+        <view class="pg-card__left">
+          <shw-avatar text="{{item.avatar}}" size="{{44}}" />
+          <view class="pg-card__text">
+            <text class="pg-card__name">{{item.name}}</text>
+            <text class="pg-card__code">{{item.code}}<text class="pg-card__sep">|</text>{{item.landlord}}</text>
+          </view>
+        </view>
+        <view class="pg-card__right">
+          <shw-tag dot round type="{{item.status === 1 ? 'success' : 'default'}}">{{item.status === 1 ? '已启用' : '已禁用'}}</shw-tag>
+          <shw-icon name="arrow-right" custom-class="pg-card__arrow" />
+        </view>
+      </view>
+      <shw-list-footer wx:if="{{list.length}}" divider status="finished" finished-text="已经到底了" />
+    </view>
+
+    <shw-submit-bar slot="footer" text="新增楼栋" bind:click="toCreate">
+      <view slot="tip">共 {{list.length}} 个楼栋</view>
+    </shw-submit-bar>
+  </shw-content-layout>
+
+  <shw-filter-sheet show="{{filterOpen}}" bind:close="closeFilter" bind:reset="resetFilter" bind:confirm="confirmFilter">
+    <shw-form>
+      <shw-form-item label="房东">
+        <shw-list-picker value="{{draft.landlord}}" options="{{landlords}}" placeholder="全部房东" clearable data-key="landlord" bind:change="onDraft" />
+      </shw-form-item>
+      <shw-form-item label="品牌分组">
+        <shw-list-picker value="{{draft.brand}}" options="{{brands}}" placeholder="全部品牌" clearable disabled="{{draft.landlord === null}}" data-key="brand" bind:change="onDraft" />
+      </shw-form-item>
+      <shw-form-item label="状态">
+        <shw-list-picker value="{{draft.status}}" options="{{statuses}}" placeholder="全部" clearable data-key="status" bind:change="onDraft" />
+      </shw-form-item>
+    </shw-form>
+  </shw-filter-sheet>
+</shw-layout>
+<shw-feedback-host />

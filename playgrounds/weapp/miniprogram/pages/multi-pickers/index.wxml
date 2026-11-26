@@ -1,0 +1,26 @@
+<page-meta page-style="{{themeStyle}}" />
+<shw-layout title="多选选择器" lock-viewport="{{true}}" back-fallback-url="/pages/home/index">
+  <shw-content-layout>
+    <view class="pg-multi">
+      <shw-section title="平级多选" card="{{false}}">
+        <shw-form>
+          <shw-form-item label="仅数量"><shw-multi-picker value="{{flatValues}}" options="{{flatOptions}}" title="选择项目" sub-label-key="description" data-key="flatValues" bind:change="onChange" /></shw-form-item>
+          <shw-form-item label="高亮标签" hint="单行左右滑动查看全部内容，右侧数量固定。"><shw-multi-picker value="{{flatValues}}" options="{{flatOptions}}" display-mode="tags" title="选择项目" sub-label-key="description" data-key="flatValues" bind:change="onChange" /></shw-form-item>
+        </shw-form>
+      </shw-section>
+      <shw-section title="层级多选" card="{{false}}">
+        <shw-form>
+          <shw-form-item label="仅数量"><shw-tree-picker value="{{treeValues}}" options="{{treeOptions}}" title="选择分类" data-key="treeValues" bind:change="onChange" /></shw-form-item>
+          <shw-form-item label="完整路径标签" hint="勾选选择后代，点击下级进入分类；搜索支持完整路径。"><shw-tree-picker value="{{treeValues}}" options="{{treeOptions}}" display-mode="tags" title="选择分类" data-key="treeValues" bind:change="onChange" /></shw-form-item>
+        </shw-form>
+      </shw-section>
+      <shw-section title="状态与异常" card="{{false}}">
+        <shw-form>
+          <shw-form-item label="禁用"><shw-multi-picker value="{{flatValues}}" options="{{flatOptions}}" display-mode="tags" disabled /></shw-form-item>
+          <shw-form-item label="加载中"><shw-tree-picker loading /></shw-form-item>
+          <shw-form-item label="无选项"><shw-multi-picker value="{{emptyValues}}" data-key="emptyValues" bind:change="onChange" /></shw-form-item>
+        </shw-form>
+      </shw-section>
+    </view>
+  </shw-content-layout>
+</shw-layout>

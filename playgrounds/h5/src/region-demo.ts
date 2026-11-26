@@ -1,0 +1,21 @@
+// 演示数据：仅展示结构与联动，不是完整或实时行政区划库。
+export const REGION_DEMO = [
+  { adcode: '150000000', parentCode: '', level: 1, fullname: '内蒙古自治区' },
+  { adcode: '150700000', parentCode: '150000000', level: 2, fullname: '呼伦贝尔市' },
+  { adcode: '150723000', parentCode: '150700000', level: 3, fullname: '鄂伦春自治旗' },
+  { adcode: '150722000', parentCode: '150700000', level: 3, fullname: '莫力达瓦达斡尔族自治旗' },
+  { adcode: '650000000', parentCode: '', level: 1, fullname: '新疆维吾尔自治区' },
+  { adcode: '652800000', parentCode: '650000000', level: 2, fullname: '巴音郭楞蒙古自治州' },
+  { adcode: '652826000', parentCode: '652800000', level: 3, fullname: '焉耆回族自治县' },
+  { adcode: '440000000', parentCode: '', level: 1, fullname: '广东省' },
+  { adcode: '440100000', parentCode: '440000000', level: 2, fullname: '广州市' },
+  { adcode: '440106000', parentCode: '440100000', level: 3, fullname: '天河区' },
+  { adcode: '440104000', parentCode: '440100000', level: 3, fullname: '越秀区' },
+  { adcode: '441900000', parentCode: '440000000', level: 2, fullname: '东莞市' },
+  { adcode: '441900003', parentCode: '441900000', level: 3, fullname: '东城街道' },
+  { adcode: '110000000', parentCode: '', level: 1, fullname: '北京市' },
+  { adcode: '110101000', parentCode: '110000000', level: 2, fullname: '东城区' },
+  { adcode: '110101001', parentCode: '110101000', level: 3, fullname: '东华门街道' },
+  { adcode: '810000000', parentCode: '', level: 1, fullname: '香港特别行政区' },
+  { adcode: '810001000', parentCode: '810000000', level: 2, fullname: '中西区' },
+]

@@ -1,0 +1,7 @@
+
+.shw-radio-group { display: flex; flex-wrap: wrap; gap: var(--shw-radio-group-gap, var(--shw-space-md)); }
+.shw-radio-group--vertical { flex-direction: column; align-items: stretch; }
+.shw-radio-group--cell { gap: 0; }
+/* 按钮式：默认药丸（shape=round）、间距 space-sm；shape=square 为小圆角 */
+.shw-radio-group--button { gap: var(--shw-radio-group-gap, var(--shw-space-sm)); }
+.shw-radio-group--square { --shw-radio-button-shape-radius: var(--shw-radius-sm); }

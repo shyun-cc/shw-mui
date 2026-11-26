@@ -1,0 +1,17 @@
+{
+  "name": "@shwkj/shw-mui-playground-weapp",
+  "private": true,
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "gen": "node scripts/gen-theme.mjs",
+    "build": "node scripts/gen-theme.mjs --check",
+    "sync": "node scripts/sync-lib.mjs",
+    "dev": "pnpm --filter @shwkj/shw-mui-weapp build && node scripts/gen-theme.mjs && node scripts/sync-lib.mjs"
+  },
+  "devDependencies": {
+    "miniprogram-api-typings": "^5.2.3",
+    "typescript": "~5.9.3",
+    "@shwkj/shw-ui-tokens": "https://github.com/shyun-cc/shw-ui-tokens/releases/download/v0.33.1/shwkj-shw-ui-tokens-0.33.1.tgz",
+    "@shwkj/shw-mui-weapp": "workspace:*"
+  }
+}

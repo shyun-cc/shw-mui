@@ -1,0 +1,9 @@
+{
+  "usingComponents": {
+    "shw-layout": "/shw-mui/layout/index", "shw-content-layout": "/shw-mui/content-layout/index", "shw-section": "/shw-mui/section/index",
+    "shw-cell": "/shw-mui/cell/index", "shw-radio-group": "/shw-mui/radio-group/index", "shw-collapse": "/shw-mui/collapse/index",
+    "shw-collapse-item": "/shw-mui/collapse-item/index", "shw-empty": "/shw-mui/empty/index", "shw-tag": "/shw-mui/tag/index",
+    "shw-notice-bar": "/shw-mui/notice-bar/index", "shw-submit-bar": "/shw-mui/submit-bar/index", "shw-button": "/shw-mui/button/index",
+    "shw-dialog": "/shw-mui/dialog/index", "shw-more-menu": "/shw-mui/more-menu/index"
+  }
+}

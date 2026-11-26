@@ -1,0 +1,9 @@
+{
+  "usingComponents": {
+    "shw-layout": "/shw-mui/layout/index", "shw-content-layout": "/shw-mui/content-layout/index",
+    "shw-search-bar": "/shw-mui/search-bar/index", "shw-filter-bar": "/shw-mui/filter-bar/index", "shw-filter-sheet": "/shw-mui/filter-sheet/index",
+    "shw-form": "/shw-mui/form/index", "shw-form-item": "/shw-mui/form-item/index", "shw-list-picker": "/shw-mui/list-picker/index",
+    "shw-avatar": "/shw-mui/avatar/index", "shw-tag": "/shw-mui/tag/index", "shw-icon": "/shw-mui/icon/index",
+    "shw-list-footer": "/shw-mui/list-footer/index", "shw-empty": "/shw-mui/empty/index", "shw-submit-bar": "/shw-mui/submit-bar/index"
+  }
+}

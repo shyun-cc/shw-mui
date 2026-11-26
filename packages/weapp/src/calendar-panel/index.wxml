@@ -1,0 +1,17 @@
+<view class="shw-calendar-panel {{readonly ? 'shw-calendar-panel--readonly' : ''}} custom-class">
+  <view class="shw-calendar-panel__nav">
+    <view class="shw-calendar-panel__nav-btn {{prevDisabled ? 'shw-calendar-panel__nav-btn--disabled' : ''}}" bindtap="prev"><shw-icon name="arrow-left" /></view>
+    <view class="shw-calendar-panel__title" bindtap="drill">{{title}}</view>
+    <view class="shw-calendar-panel__nav-btn {{nextDisabled ? 'shw-calendar-panel__nav-btn--disabled' : ''}}" bindtap="next"><shw-icon name="arrow-right" /></view>
+  </view>
+  <view wx:if="{{mode === 'date'}}" class="shw-calendar-panel__weekdays">
+    <view wx:for="{{weekdays}}" wx:key="*this" class="shw-calendar-panel__weekday">{{item}}</view>
+  </view>
+  <view class="shw-calendar-panel__grid shw-calendar-panel__grid--{{mode}}">
+    <view
+      wx:for="{{cells}}" wx:key="key" data-index="{{index}}" data-date="{{item.value}}" bindtap="onCell"
+      class="shw-calendar-panel__cell {{item.className}} {{item.topInfo || item.bottomInfo ? 'shw-calendar-panel__cell--info' : ''}} {{item.disabled ? 'shw-calendar-panel__cell--disabled' : ''}} {{item.selected ? 'shw-calendar-panel__cell--selected' : ''}} {{item.today ? 'shw-calendar-panel__cell--today' : ''}} {{item.inRange ? 'shw-calendar-panel__cell--range' : ''}} {{item.outside ? 'shw-calendar-panel__cell--outside' : ''}}"
+    ><view wx:if="{{item.topInfo}}" class="shw-calendar-panel__top-info">{{item.topInfo}}</view><view class="shw-calendar-panel__label">{{item.text}}</view><view wx:if="{{item.bottomInfo}}" class="shw-calendar-panel__bottom-info">{{item.bottomInfo}}</view></view>
+  </view>
+  <slot name="legend" />
+</view>

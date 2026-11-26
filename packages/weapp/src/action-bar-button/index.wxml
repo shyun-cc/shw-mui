@@ -1,0 +1,1 @@
+<view class="shw-action-bar-button"><shw-button type="{{type}}" text="{{text}}" disabled="{{disabled}}" loading="{{loading}}" block round bind:click="click" /></view>

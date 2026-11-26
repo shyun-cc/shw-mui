@@ -1,0 +1,1 @@
+<view class="shw-status-bar custom-class" style="height: {{h}}px; {{customStyle}}"></view>

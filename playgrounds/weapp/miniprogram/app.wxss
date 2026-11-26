@@ -1,0 +1,28 @@
+@import "./generated/theme.wxss";
+
+page {
+  background: var(--shw-bg);
+  color: var(--shw-text-primary);
+  font-size: var(--shw-font-size);
+}
+
+.pg { min-height: 100vh; background: var(--shw-bg); color: var(--shw-text-primary); font-size: var(--shw-font-size); padding-bottom: var(--shw-space-xl); }
+.pg__group { margin: var(--shw-space-md) var(--shw-space-lg); background: var(--shw-surface); border-radius: var(--shw-radius); padding: var(--shw-space-sm) var(--shw-space-md); }
+.pg__group-title { font-size: var(--shw-font-size-md); color: var(--shw-text-secondary); margin: var(--shw-space-xs) 0 var(--shw-space-sm); }
+.pg__demo { display: flex; flex-wrap: wrap; gap: var(--shw-space-sm); align-items: center; margin-bottom: var(--shw-space-sm); }
+.pg__log { font-size: var(--shw-font-size-sm); color: var(--shw-text-secondary); }
+.pg__icon-cell { width: 25%; display: flex; flex-direction: column; align-items: center; gap: var(--shw-space-xxs); padding: var(--shw-space-sm) 0; font-size: var(--shw-font-size-xs); color: var(--shw-text-secondary); }
+.pg__popup { padding: var(--shw-space-xl) var(--shw-space-lg); color: var(--shw-text-primary); }
+.pg__popup--center { width: 260px; text-align: center; }
+.pg__popup--top, .pg__popup--bottom { min-height: 160px; }
+.pg__popup--left, .pg__popup--right { width: 220px; }
+.pg__overlay-box { position: absolute; top: 40%; left: 50%; transform: translateX(-50%); padding: var(--shw-space-lg); border-radius: var(--shw-radius); background: var(--shw-surface); }
+.pg__input { margin-top: var(--shw-space-sm); padding: var(--shw-space-sm); border: 1px solid var(--shw-border); border-radius: var(--shw-radius-sm); }
+.pg__gap { height: var(--shw-space-sm); }
+.pg__group--flush { padding-left: 0; padding-right: 0; overflow: hidden; }
+.pg__pad { padding: 0 var(--shw-space-md); }
+.pg__nav-right { font-size: var(--shw-font-size-md); }
+.pg__pad-y { padding-top: var(--shw-space-sm); padding-bottom: var(--shw-space-sm); padding-left: var(--shw-space-md); }
+.pg__row-line { padding-top: var(--shw-space-md); padding-bottom: var(--shw-space-md); border-bottom: 1px solid var(--shw-divider); }
+.pg__box { width: var(--shw-control-height-md); height: var(--shw-control-height-md); border-radius: var(--shw-radius); background: var(--shw-bg-tertiary); }
+.pg__list-bar { flex: none; align-items: center; margin: 0; background: var(--shw-surface); color: var(--shw-text-secondary); font-size: var(--shw-font-size-sm); }

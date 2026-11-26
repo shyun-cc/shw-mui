@@ -1,0 +1,11 @@
+<view class="shw-form-item custom-class shw-form-item--{{position}} {{border ? 'shw-form-item--border' : ''}} {{error ? 'shw-form-item--error' : ''}}">
+  <view wx:if="{{useLabelSlot || label}}" class="shw-form-item__label" style="{{labelStyle}}">
+    <slot wx:if="{{useLabelSlot}}" name="label" />
+    <shw-label wx:else custom-class="shw-form-item__label-text {{error ? 'shw-form-item__label-error' : ''}}" required="{{isRequired}}" required-position="{{requiredPos}}" colon="{{colon}}">{{label}}</shw-label>
+  </view>
+  <view class="shw-form-item__value">
+    <view class="shw-form-item__control {{controlCard ? 'shw-form-item__control--card' : ''}}"><slot /></view>
+    <view wx:if="{{(hint || useHintSlot) && !(hideHintOnError && error)}}" class="shw-form-item__hint"><slot wx:if="{{useHintSlot}}" name="hint" /><text wx:else>{{hint}}</text></view>
+    <view wx:if="{{error}}" class="shw-form-item__error">{{error}}</view>
+  </view>
+</view>

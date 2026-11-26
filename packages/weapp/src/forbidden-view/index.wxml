@@ -1,0 +1,8 @@
+<view class="shw-forbidden-view">
+  <view class="shw-forbidden-view__lock">
+    <view class="shw-forbidden-view__shackle" />
+    <view class="shw-forbidden-view__body"><view class="shw-forbidden-view__keyhole" /></view>
+  </view>
+  <view class="shw-forbidden-view__title">{{message}}</view>
+  <view class="shw-forbidden-view__extra"><slot /></view>
+</view>

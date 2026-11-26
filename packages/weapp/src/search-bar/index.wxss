@@ -1,0 +1,20 @@
+.shw-search-bar { display: flex; align-items: center; gap: var(--shw-search-bar-gap, var(--shw-space-sm)); box-sizing: border-box; padding: var(--shw-search-bar-padding, calc(var(--shw-space) * 2.5) var(--shw-space-lg) 0); }
+.shw-search-bar__field {
+  display: flex; flex: 1; align-items: center; box-sizing: border-box; min-width: 0; height: var(--shw-search-bar-field-height, calc(var(--shw-space) * 10));
+  padding: var(--shw-search-bar-field-padding, 0 var(--shw-space-md)); border-radius: var(--shw-search-bar-field-radius, var(--shw-space-sm));
+  background: var(--shw-search-bar-field-bg, var(--shw-surface)); box-shadow: var(--shw-search-bar-field-shadow, var(--shw-shadow-elevated));
+}
+.shw-search-bar__icon { flex: none; margin-right: var(--shw-space-xs); color: var(--shw-text-hint); font-size: var(--shw-font-size-lg); }
+.shw-search-bar__input { flex: 1; min-width: 0; height: 100%; margin: 0; color: var(--shw-text-primary); font-size: var(--shw-font-size-md); }
+.shw-search-bar__placeholder { color: var(--shw-input-placeholder-color, var(--shw-text-hint)); }
+.shw-search-bar__clear { flex: none; padding: 0 var(--shw-space-xs); color: var(--shw-text-hint); font-size: var(--shw-font-size-lg); }
+.shw-search-bar__button { flex: none; }
+/* 外置搜索按钮默认与输入框等高（--shw-search-bar-button-height 可单独改） */
+.shw-search-bar__outside { flex: none; display: flex; --shw-control-height-sm: var(--shw-search-bar-button-height, var(--shw-search-bar-field-height, calc(var(--shw-space) * 10))); }
+.shw-search-bar__action { flex: none; padding-left: 0; color: var(--shw-text-secondary); font-size: var(--shw-font-size-md); }
+.shw-search-bar--disabled .shw-search-bar__input { color: var(--shw-text-disabled); }
+.shw-search-bar__readonly { display: flex; align-items: center; text-align: left; cursor: pointer; }
+.shw-search-bar__readonly--placeholder { color: var(--shw-input-placeholder-color, var(--shw-text-hint)); }
+
+/* 空 left 插槽不占 flex 项 */
+.shw-search-bar__left:empty { display: none; }

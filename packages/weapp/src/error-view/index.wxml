@@ -1,0 +1,8 @@
+<view class="shw-status-view {{size === 'small' ? 'shw-status-view--small' : ''}}">
+  <image wx:if="{{image && !imageFailed}}" src="{{image}}" mode="aspectFit" class="shw-status-view__image" binderror="imageError" />
+  <shw-icon wx:elif="{{icon}}" name="{{icon}}" custom-class="shw-status-view__icon shw-status-view__icon--error" />
+  <view wx:if="{{title}}" class="shw-status-view__title">{{title}}</view>
+  <view class="shw-status-view__text">{{description || message}}</view>
+  <view wx:if="{{subDescription}}" class="shw-status-view__sub">{{subDescription}}</view>
+  <view class="shw-status-view__extra"><slot /><shw-button wx:if="{{showRetry}}" size="small" round text="{{retryText}}" bind:click="onRetry" /></view>
+</view>

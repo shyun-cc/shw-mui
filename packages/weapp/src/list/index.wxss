@@ -1,0 +1,10 @@
+.shw-list { flex: 1 1 0; height: 0; min-height: 0; }
+.shw-list__head {
+  display: flex; align-items: center; justify-content: center; width: 100%; height: var(--shw-control-height-lg);
+  color: var(--shw-text-secondary); font-size: var(--shw-font-size-sm);
+}
+.shw-list__foot { display: flex; align-items: center; justify-content: center; min-height: var(--shw-control-height-lg); color: var(--shw-text-secondary); font-size: var(--shw-font-size-sm); }
+.shw-list__track { display: flex; flex-direction: column; box-sizing: border-box; min-height: 100%; }
+/* 轨道至少撑满滚动区可视高度（#305，运行时按 scroll-view 实测高度兜底）；空态占满剩余高度并居中。 */
+.shw-list__header, .shw-list__body { flex: none; }
+.shw-list__empty { display: flex; flex: 1 0 auto; flex-direction: column; }

@@ -1,0 +1,45 @@
+<view class="shw-multi-picker {{labelInline ? 'shw-multi-picker--inline' : ''}} {{disabled ? 'shw-multi-picker--disabled' : ''}} custom-class">
+  <view wx:if="{{label && !labelInline}}" class="shw-multi-picker__label">{{label}}</view>
+  <view class="shw-multi-picker__trigger" aria-role="button" aria-label="{{label || title}}" aria-disabled="{{disabled}}" bindtap="open">
+    <text wx:if="{{label && labelInline}}" class="shw-multi-picker__inline-label">{{label}}</text>
+    <text wx:if="{{!displayEntries.length}}" class="shw-multi-picker__placeholder">{{placeholder}}</text>
+    <view wx:elif="{{displayMode === 'tags'}}" class="shw-multi-picker__tags-wrap" catchtap="tagTap" bindtouchstart="tagStart" bindtouchmove="tagMove">
+      <scroll-view scroll-x enhanced show-scrollbar="{{false}}" class="shw-multi-picker__tags">
+        <view class="shw-multi-picker__tags-content">
+          <view wx:for="{{displayEntries}}" wx:key="id" class="shw-multi-picker__tag">
+            <block wx:if="{{tree}}"><block wx:for="{{item.path}}" wx:for-item="part" wx:for-index="partIndex" wx:key="index"><shw-icon wx:if="{{partIndex}}" name="arrow-right" custom-class="shw-multi-picker__path-arrow" /><text class="{{partIndex < item.path.length - 1 ? 'shw-multi-picker__ancestor' : ''}}">{{part}}</text></block></block>
+            <text wx:else>{{item.label}}</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+    <text wx:if="{{displayEntries.length}}" class="shw-multi-picker__count {{displayMode === 'tags' ? 'shw-multi-picker__count--fixed' : ''}}">已选 {{displayEntries.length}} 项</text>
+    <shw-icon name="arrow-right" custom-class="shw-multi-picker__arrow" />
+  </view>
+  <shw-popup portal-style="{{portalStyle}}" custom-style="--shw-surface: var(--shw-surface-elevated)" show="{{show}}" position="bottom" round z-index="{{zIndex}}" safe-area-inset-bottom="{{safeAreaInsetBottom}}" bind:close="onPopupClose">
+    <view class="shw-multi-picker__panel">
+      <view class="shw-multi-picker__head"><view wx:if="{{reviewing}}" class="shw-multi-picker__back" aria-role="button" aria-label="返回选项列表" bindtap="back"><shw-icon name="arrow-left" /><text>返回</text></view><text>{{reviewing ? '已选 ' + selectedCount + ' 项' : title}}</text></view>
+      <view wx:if="{{searchable}}" class="shw-multi-picker__search"><shw-input value="{{reviewing ? reviewKeyword : keyword}}" left-icon="search" placeholder="{{reviewing ? '搜索已选项' : '搜索'}}" clearable clear-icon="close" bind:input="onKeyword" /></view>
+      <scroll-view wx:if="{{tree && !reviewing && !keyword}}" scroll-x enhanced show-scrollbar="{{false}}" class="shw-multi-picker__breadcrumbs"><view class="shw-multi-picker__breadcrumbs-content"><text data-depth="0" bindtap="breadcrumb" aria-role="button">全部</text><block wx:for="{{crumbs}}" wx:key="id"><shw-icon name="arrow-right" /><text data-depth="{{index + 1}}" bindtap="breadcrumb" aria-role="button">{{item.label}}</text></block></view></scroll-view>
+      <view wx:if="{{showSelectAll && !reviewing}}" class="shw-multi-picker__scope {{disabled || loading || !scopeIds.length ? 'shw-multi-picker__muted' : ''}}" aria-role="checkbox" aria-checked="{{scopeState === 'some' ? 'mixed' : scopeState === 'all'}}" aria-label="{{keyword ? '全选搜索结果' : tree ? '全选当前分类' : '全选'}}" bindtap="toggleAll">
+        <view class="shw-multi-picker__check {{scopeState !== 'none' ? 'shw-multi-picker__check--active' : ''}}"><shw-icon wx:if="{{scopeState === 'all'}}" name="check" /><view wx:elif="{{scopeState === 'some'}}" class="shw-multi-picker__partial" /></view><text>{{keyword ? '全选搜索结果' : tree ? '全选当前分类' : '全选'}}</text><text class="shw-multi-picker__scope-count">{{scopeSelectedCount}} / {{scopeIds.length}}</text>
+      </view>
+      <scroll-view scroll-y enhanced show-scrollbar="{{false}}" scroll-top="{{scrollTop}}" bindscroll="onScroll" class="shw-multi-picker__list">
+        <view wx:if="{{loading}}" class="shw-multi-picker__empty">加载中…</view>
+        <block wx:else>
+          <view wx:for="{{rows}}" wx:key="id" class="shw-multi-picker__row {{item.state !== 'none' && !reviewing ? 'shw-multi-picker__row--active' : ''}}">
+            <view class="shw-multi-picker__choice {{item.blocked || disabled ? 'shw-multi-picker__muted' : ''}}" data-index="{{index}}" bindtap="toggle" aria-role="{{reviewing ? 'text' : 'checkbox'}}" aria-label="{{tree ? item.pathText : item.label}}" aria-checked="{{item.state === 'some' ? 'mixed' : item.state === 'all'}}" aria-disabled="{{item.blocked || disabled}}">
+              <view wx:if="{{!reviewing}}" class="shw-multi-picker__check {{item.state !== 'none' ? 'shw-multi-picker__check--active' : ''}}"><shw-icon wx:if="{{item.state === 'all'}}" name="check" /><view wx:elif="{{item.state === 'some'}}" class="shw-multi-picker__partial" /></view>
+              <view class="shw-multi-picker__text"><view>{{item.label}}</view><view wx:if="{{item.subLabel}}" class="shw-multi-picker__sub">{{item.subLabel}}</view><view wx:if="{{tree && (reviewing || keyword)}}" class="shw-multi-picker__sub">{{item.pathText}}</view></view>
+            </view>
+            <view wx:if="{{reviewing}}" class="shw-multi-picker__action {{item.disabled || disabled ? 'shw-multi-picker__muted' : ''}}" data-index="{{index}}" bindtap="remove" aria-role="button" aria-label="移除{{item.label}}" aria-disabled="{{item.disabled || disabled}}"><text>移除</text></view>
+            <view wx:elif="{{item.branch}}" class="shw-multi-picker__action" data-index="{{index}}" catchtap="navigate" aria-role="button" aria-label="查看{{item.label}}下级"><text>下级</text><shw-icon name="arrow-right" /></view>
+          </view>
+          <view wx:if="{{!rows.length}}" class="shw-multi-picker__empty">{{emptyMessage}}</view>
+        </block>
+      </scroll-view>
+      <view class="shw-multi-picker__summary"><text>已选 {{selectedCount}} 项</text><text wx:if="{{!reviewing}}" class="shw-multi-picker__review" aria-role="button" bindtap="review">查看已选</text><text wx:else class="shw-multi-picker__review" aria-role="button" bindtap="back">返回列表</text></view>
+      <view class="shw-multi-picker__footer"><shw-button wx:if="{{showCancel}}" custom-class="shw-multi-picker__btn shw-multi-picker__btn--cancel" text="{{cancelText}}" bind:click="cancel" /><shw-button custom-class="shw-multi-picker__btn" type="primary" text="{{confirmText + '（' + selectedCount + '）'}}" disabled="{{disabled || loading}}" bind:click="confirm" /></view>
+    </view>
+  </shw-popup>
+</view>

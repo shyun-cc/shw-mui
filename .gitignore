@@ -1,0 +1,16 @@
+node_modules/
+dist/
+miniprogram_dist/
+*.tsbuildinfo
+.npmrc.ci
+.DS_Store
+*.log
+.env*
+project.private.config.json
+deploy/icons/.shw-icons/*/publish/
+playgrounds/weapp/miniprogram/shw-mui/
+packages/weapp/src/core/
+.cache/
+.env.local
+.env.*.local
+.npmrc

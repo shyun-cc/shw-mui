@@ -1,0 +1,5 @@
+.pg-detail { padding-top: var(--shw-space-md); }
+.pg-detail__tabs { margin: var(--shw-space-md) var(--shw-space-lg); }
+.pg-detail__dialog { padding: var(--shw-space-lg); text-align: center; color: var(--shw-text-secondary); }
+/* 卡片内的提示条与卡片边框保留补白 */
+.pg-detail__notice { padding: var(--shw-space-md) var(--shw-space-md) var(--shw-space-xs); }

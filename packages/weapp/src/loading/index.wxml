@@ -1,0 +1,9 @@
+<view class="shw-loading {{vertical ? 'shw-loading--vertical' : ''}} custom-class">
+  <view class="shw-loading__icon shw-loading__icon--{{type}}" style="{{iconStyle}}">
+    <block wx:if="{{type === 'spinner'}}">
+      <view wx:for="{{dots}}" wx:key="*this" class="shw-loading__dot shw-loading__dot--{{item}}" />
+    </block>
+    <view wx:else class="shw-loading__ring" />
+  </view>
+  <view class="shw-loading__text" style="{{textStyle}}"><slot /></view>
+</view>

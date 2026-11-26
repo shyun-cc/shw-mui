@@ -1,0 +1,22 @@
+<view class="shw-field shw-field--label-{{labelAlign}} {{center ? 'shw-field--center' : ''}} {{border ? 'shw-field--border' : ''}} {{error || errorMessage ? 'shw-field--error' : ''}} custom-class">
+  <view wx:if="{{label}}" class="shw-field__label" style="{{labelStyle}}">
+    <shw-label custom-class="shw-field__label-text {{error || errorMessage ? 'shw-field__label-error' : ''}}" required="{{required}}" required-position="{{requiredPosition || 'after'}}" colon="{{colon}}">{{label}}</shw-label>
+  </view>
+  <slot name="label" />
+  <view class="shw-field__value">
+    <view class="shw-field__control">
+      <slot wx:if="{{useInputSlot}}" name="input" />
+      <shw-input
+        wx:else
+        value="{{value}}" type="{{type}}" placeholder="{{placeholder}}" input-align="{{inputAlign}}"
+        clickable="{{clickable}}" active="{{active}}" disabled="{{disabled}}" readonly="{{readonly}}" size="{{size}}" left-icon="{{leftIcon}}" right-icon="{{rightIcon}}"
+        clearable="{{clearable}}" clear-trigger="{{clearTrigger}}" show-password="{{showPassword}}" maxlength="{{maxlength}}"
+        show-word-limit="{{showWordLimit}}" rows="{{rows}}" error="{{error}}" error-message="{{errorMessage}}"
+        error-message-align="{{errorMessageAlign}}"
+        bind:input="onInput" bind:focus="relay" bind:blur="relay" bind:confirm="relay" bind:clear="relay"
+        bind:clickInput="relay" bind:clickLeftIcon="relay" bind:clickRightIcon="relay"
+      />
+      <view wx:if="{{useButtonSlot}}" class="shw-field__button"><slot name="button" /></view>
+    </view>
+  </view>
+</view>

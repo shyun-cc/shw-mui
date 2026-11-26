@@ -1,0 +1,11 @@
+{
+  "usingComponents": {
+    "shw-layout": "/shw-mui/layout/index",
+    "shw-content-layout": "/shw-mui/content-layout/index",
+    "shw-section": "/shw-mui/section/index",
+    "shw-form": "/shw-mui/form/index",
+    "shw-form-item": "/shw-mui/form-item/index",
+    "shw-multi-picker": "/shw-mui/multi-picker/index",
+    "shw-tree-picker": "/shw-mui/tree-picker/index"
+  }
+}

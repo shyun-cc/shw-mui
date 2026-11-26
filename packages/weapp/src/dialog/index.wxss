@@ -1,0 +1,7 @@
+
+.shw-dialog { width: calc(var(--shw-control-height-md) * 7); max-width: 80vw; max-height: 90vh; display: flex; flex-direction: column; }
+.shw-dialog__title { padding: var(--shw-space-lg); color: var(--shw-text-primary); font-size: var(--shw-font-size-lg); font-weight: var(--shw-font-weight-medium); text-align: center; }
+.shw-dialog__content { padding: var(--shw-space-lg); min-height: 0; max-height: 60vh; box-sizing: border-box; }
+.shw-dialog__content--scroll { overflow-y: auto; }
+.shw-dialog__message { color: var(--shw-text-secondary); font-size: var(--shw-font-size-md); white-space: pre-wrap; overflow-wrap: anywhere; }
+.shw-dialog__footer { flex-shrink: 0; display: flex; gap: var(--shw-space-sm); padding: var(--shw-space-lg); --shw-button-flex: 1; --shw-button-min-width: 0; }

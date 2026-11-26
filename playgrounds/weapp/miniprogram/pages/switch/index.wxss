@@ -1,0 +1,4 @@
+.pg-switch { padding-top: var(--shw-space-md); }
+.pg-switch__row { display: flex; align-items: center; gap: var(--shw-space-md); padding: var(--shw-space-md) var(--shw-space-lg); }
+.pg-switch__hint { margin: var(--shw-space-md) var(--shw-space-lg); }
+.pg-switch text, .pg-switch__hint { color: var(--shw-text-secondary); font-size: var(--shw-font-size-sm); }

@@ -1,0 +1,36 @@
+<page-meta page-style="{{themeStyle}}" />
+<shw-layout title="选择面板" lock-viewport="{{true}}" back-fallback-url="/pages/home/index">
+  <shw-content-layout>
+    <view class="pg-selection">
+      <view class="pg-selection__hint">选择后点击确认保存；取消会保留原来的结果。</view>
+      <shw-section title="单列 · 无副文本" card="{{false}}">
+        <view class="pg-selection__body">
+          <shw-radio-group value="{{basicMultiple ? 1 : 0}}" options="{{modeOptions}}" type="button" shape="square" columns="{{2}}" data-key="basic" bind:change="onMode" />
+          <view class="pg-selection__result">当前结果：{{basicResult}}</view>
+          <shw-button block data-key="basic" bind:click="onOpen">打开选择面板</shw-button>
+        </view>
+        <shw-selection-sheet value="{{basicValue}}" model:show="{{basicShow}}" options="{{basicOptions}}" multiple="{{basicMultiple}}" columns="{{1}}" title="单列 · 无副文本" description="点击选项暂选，确认后保存" resettable data-key="basic" bind:change="onChange" />
+      </shw-section>
+      <shw-section title="单列 · 有副文本" card="{{false}}">
+        <view class="pg-selection__body">
+          <shw-radio-group value="{{detailMultiple ? 1 : 0}}" options="{{modeOptions}}" type="button" shape="square" columns="{{2}}" data-key="detail" bind:change="onMode" />
+          <view class="pg-selection__result">当前结果：{{detailResult}}</view>
+          <shw-button block data-key="detail" bind:click="onOpen">打开选择面板</shw-button>
+        </view>
+        <shw-selection-sheet value="{{detailValue}}" model:show="{{detailShow}}" options="{{detailOptions}}" multiple="{{detailMultiple}}" columns="{{1}}" title="单列 · 有副文本" description="点击选项暂选，确认后保存" resettable data-key="detail" bind:change="onChange" />
+      </shw-section>
+      <shw-section title="双列" card="{{false}}">
+        <view class="pg-selection__body">
+          <shw-radio-group value="{{gridMultiple ? 1 : 0}}" options="{{modeOptions}}" type="button" shape="square" columns="{{2}}" data-key="grid" bind:change="onMode" />
+          <view class="pg-selection__result">当前结果：{{gridResult}}</view>
+          <shw-button block data-key="grid" bind:click="onOpen">打开选择面板</shw-button>
+        </view>
+        <shw-selection-sheet value="{{gridValue}}" model:show="{{gridShow}}" options="{{gridOptions}}" multiple="{{gridMultiple}}" columns="{{2}}" title="双列" description="点击选项暂选，确认后保存" resettable data-key="grid" bind:change="onChange" />
+      </shw-section>
+      <shw-section title="空选项" card="{{false}}">
+        <view class="pg-selection__body"><shw-button block data-key="empty" bind:click="onOpen">查看空状态</shw-button></view>
+        <shw-selection-sheet value="{{emptyValue}}" model:show="{{emptyShow}}" multiple title="空选项" data-key="empty" bind:change="onChange" />
+      </shw-section>
+    </view>
+  </shw-content-layout>
+</shw-layout>

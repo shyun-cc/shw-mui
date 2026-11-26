@@ -1,0 +1,7 @@
+<view class="shw-checkbox shw-checkbox--{{shape}} {{value ? 'shw-checkbox--checked' : ''}} {{indeterminate ? 'shw-checkbox--mixed' : ''}} {{disabled ? 'shw-checkbox--disabled' : ''}} custom-class" style="{{customStyle}}">
+  <view class="shw-checkbox__mark" aria-role="checkbox" aria-label="{{ariaLabel}}" aria-checked="{{indeterminate ? 'mixed' : value}}" aria-disabled="{{disabled}}" catchtap="toggle">
+    <view wx:if="{{indeterminate}}" class="shw-checkbox__partial" />
+    <shw-icon wx:elif="{{value}}" name="check" />
+  </view>
+  <view class="shw-checkbox__label" catchtap="label"><slot /></view>
+</view>

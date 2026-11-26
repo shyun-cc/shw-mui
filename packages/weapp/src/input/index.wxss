@@ -1,0 +1,34 @@
+.shw-input { box-sizing: border-box; width: 100%; color: var(--shw-text-primary); font-size: var(--shw-font-size-md); }
+.shw-input--card {
+  padding: var(--shw-input-card-padding-y, calc(var(--shw-space) * 2.5)) var(--shw-field-padding, var(--shw-space-lg)); border-radius: var(--shw-field-radius, var(--shw-radius));
+  background: var(--shw-field-bg); box-shadow: var(--shw-field-shadow, var(--shw-shadow-elevated));
+}
+.shw-input__body { display: flex; align-items: center; min-height: var(--shw-input-height, calc(var(--shw-space) * 6)); }
+.shw-input--large { font-size: var(--shw-font-size-lg); }
+.shw-input--large .shw-input__body { min-height: var(--shw-input-height, calc(var(--shw-control-height-lg) - var(--shw-space) * 5)); }
+.shw-input__control { flex: 1; min-width: 0; height: auto; color: inherit; font-size: inherit; line-height: 1.5; }
+.shw-input__control--textarea { width: auto; padding: var(--shw-textarea-padding, 0); line-height: var(--shw-textarea-line-height, calc(var(--shw-space) * 6)); }
+.shw-input__placeholder { color: var(--shw-input-placeholder-color, var(--shw-text-hint)); }
+.shw-input--disabled .shw-input__control { color: var(--shw-text-disabled); }
+.shw-input--card.shw-input--disabled { background: var(--shw-input-disabled-bg, var(--shw-bg-disabled)); box-shadow: none; }
+.shw-input--readonly .shw-input__control { color: var(--shw-input-readonly-color, var(--shw-text-secondary)); }
+/* 多行输入：上下内边距由卡片提供（默认 10px，textarea 自身无内边距） */
+.shw-input--textarea.shw-input--card { padding-top: var(--shw-textarea-card-padding-y, calc(var(--shw-space) * 2.5)); padding-bottom: var(--shw-textarea-card-padding-y, calc(var(--shw-space) * 2.5)); }
+.shw-input__icon {
+  display: flex; align-items: center; min-height: var(--shw-input-line-height, calc(var(--shw-space) * 6)); margin-left: var(--shw-space-xs);
+  color: var(--shw-text-hint); font-size: var(--shw-input-icon-size, calc(var(--shw-space) * 4));
+}
+.shw-input__icon:first-child { margin: 0 var(--shw-space-xs) 0 0; }
+.shw-input--error .shw-input__control { color: var(--shw-input-error-color, inherit); }
+.shw-input__limit {
+  margin-top: var(--shw-input-limit-gap, var(--shw-space-xs)); padding-bottom: var(--shw-input-limit-padding-bottom, 0);
+  line-height: var(--shw-input-limit-line-height, var(--shw-space-lg)); text-align: right; color: var(--shw-text-hint); font-size: var(--shw-font-size-sm);
+}
+.shw-input__error { padding-bottom: var(--shw-space-xs); color: var(--shw-error); font-size: var(--shw-font-size-sm); }
+
+.shw-input__control--fixed { overflow-y: auto; }
+.shw-input--disabled .shw-input__placeholder { color: var(--shw-input-disabled-placeholder-color, var(--shw-input-placeholder-color, var(--shw-text-hint))); }
+
+.shw-input--active { --shw-field-bg: var(--shw-primary-light); --shw-field-shadow: 0 0 0 1px var(--shw-primary); }
+.shw-input__control--clickable { display: flex; align-items: center; align-self: stretch; min-height: var(--shw-input-height, calc(var(--shw-space) * 6)); white-space: pre-wrap; cursor: pointer; }
+.shw-input__click-placeholder { color: var(--shw-input-placeholder-color, var(--shw-text-hint)); }

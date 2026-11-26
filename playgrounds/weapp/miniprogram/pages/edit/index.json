@@ -1,0 +1,25 @@
+{
+  "usingComponents": {
+    "shw-layout": "/shw-mui/layout/index",
+    "shw-content-layout": "/shw-mui/content-layout/index",
+    "shw-section": "/shw-mui/section/index",
+    "shw-form": "/shw-mui/form/index",
+    "shw-form-item": "/shw-mui/form-item/index",
+    "shw-input": "/shw-mui/input/index",
+    "shw-phone-input": "/shw-mui/phone-input/index",
+    "shw-code-button": "/shw-mui/code-button/index",
+    "shw-list-picker": "/shw-mui/list-picker/index",
+    "shw-remote-picker": "/shw-mui/remote-picker/index",
+    "shw-calendar": "/shw-mui/calendar/index",
+    "shw-range-calendar": "/shw-mui/range-calendar/index",
+    "shw-month-picker": "/shw-mui/month-picker/index",
+    "shw-time-picker": "/shw-mui/time-picker/index",
+    "shw-multi-picker": "/shw-mui/multi-picker/index",
+    "shw-radio-group": "/shw-mui/radio-group/index",
+    "shw-uploader": "/shw-mui/uploader/index",
+    "shw-number-keyboard": "/shw-mui/number-keyboard/index",
+    "shw-notice-bar": "/shw-mui/notice-bar/index",
+    "shw-submit-bar": "/shw-mui/submit-bar/index",
+    "shw-region-picker": "/shw-mui/region-picker/index"
+  }
+}

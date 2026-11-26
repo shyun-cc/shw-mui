@@ -1,0 +1,15 @@
+<shw-popup show="{{show}}" round close-on-click-overlay="{{false}}" portal-style="{{portalStyle}}" bind:clickOverlay="overlay">
+  <view class="shw-dialog">
+    <view wx:if="{{title}}" class="shw-dialog__title">{{title}}</view>
+    <scroll-view scroll-y="{{scrollable}}" class="shw-dialog__content">
+      <view wx:if="{{message}}" class="shw-dialog__message">{{message}}</view><slot />
+    </scroll-view>
+    <view class="shw-dialog__footer">
+      <slot wx:if="{{customFooter}}" name="footer" />
+      <block wx:else>
+        <shw-button wx:if="{{showCancel}}" text="{{cancelText}}" disabled="{{pending || confirmLoading}}" bind:click="cancel" />
+        <shw-button text="{{confirmText}}" type="{{confirmType}}" loading="{{pending || confirmLoading}}" disabled="{{confirmDisabled}}" bind:click="confirm" />
+      </block>
+    </view>
+  </view>
+</shw-popup>

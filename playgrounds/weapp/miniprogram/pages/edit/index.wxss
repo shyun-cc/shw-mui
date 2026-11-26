@@ -1,0 +1,7 @@
+.pg-edit { padding-top: var(--shw-space-md); }
+.pg-edit__notice { margin-bottom: var(--shw-space-md); }
+.pg-edit__code { display: flex; align-items: center; gap: var(--shw-space-sm); }
+.pg-edit__code-input { flex: 1; min-width: 0; }
+/* 只读输入 + 数字键盘：激活项主色描边 */
+.pg-edit__tap { border: 1px solid transparent; border-radius: var(--shw-field-radius, var(--shw-radius)); --shw-input-readonly-color: var(--shw-text-primary); }
+.pg-edit__tap--active { border-color: var(--shw-primary); }

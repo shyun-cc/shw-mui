@@ -1,0 +1,14 @@
+<view class="shw-filter-bar {{block ? 'shw-filter-bar--block' : ''}} custom-class" style="{{customStyle}}">
+  <view wx:if="{{showSort}}" class="shw-filter-bar__control">
+    <slot wx:if="{{customSort}}" name="sort" />
+    <shw-button wx:else size="small" round block="{{block}}" icon="{{sortIcon}}" disabled="{{sortDisabled || pending}}" bind:click="sort">{{sortText}}<shw-icon wx:if="{{showArrow}}" name="arrow-down" /></shw-button>
+  </view>
+  <view class="shw-filter-bar__control">
+    <slot wx:if="{{customFilter}}" name="filter" />
+    <shw-button wx:elif="{{filterBadge === 'text-dot'}}" size="small" round block="{{block}}" icon="{{filterIcon}}" plain="{{active}}" type="{{active ? 'primary' : 'default'}}" custom-style="--shw-button-text-overflow:visible" bind:click="filter"><view class="shw-filter-bar__filter-content"><view class="shw-filter-bar__label"><text class="shw-filter-bar__label-text">{{filterText}}</text><view wx:if="{{active || filterCount > 0}}" class="shw-filter-bar__dot" aria-hidden="{{true}}" /></view><shw-icon wx:if="{{showArrow}}" name="arrow-down" /></view></shw-button>
+    <shw-badge wx:else custom-class="shw-filter-bar__badge" content="{{filterCount > 0 ? filterCount : ''}}" dot="{{active && filterCount <= 0}}" show-zero="{{false}}">
+      <shw-button size="small" round block="{{block}}" icon="{{filterIcon}}" plain="{{active}}" type="{{active ? 'primary' : 'default'}}" bind:click="filter">{{filterText}}<shw-icon wx:if="{{showArrow}}" name="arrow-down" /></shw-button>
+    </shw-badge>
+  </view>
+  <view class="shw-filter-bar__extra"><slot name="extra" /></view>
+</view>

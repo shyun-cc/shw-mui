@@ -1,0 +1,4 @@
+<view class="shw-list-footer {{divider && status === 'finished' ? 'shw-list-footer--divider' : ''}}" bindtap="load">
+ <shw-loading wx:if="{{status === 'loading'}}" size="1em" />
+ <slot /><text wx:if="{{!customContent}}">{{status === 'loading' ? loadingText : status === 'finished' ? finishedText : status === 'error' ? errorText : moreText}}</text>
+</view>

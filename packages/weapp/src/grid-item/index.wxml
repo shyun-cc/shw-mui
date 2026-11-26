@@ -1,0 +1,6 @@
+<view class="shw-grid-item {{border ? 'shw-grid-item--border' : ''}} {{square ? 'shw-grid-item--square' : ''}} {{clickable ? 'shw-grid-item--clickable' : ''}}" bindtap="click">
+ <view class="shw-grid-item__body"><shw-badge content="{{badge}}" dot="{{dot}}" show-zero="{{false}}">
+  <slot wx:if="{{useIconSlot}}" name="icon" /><image wx:elif="{{image}}" src="{{image}}" mode="aspectFit" class="shw-grid-item__image" /><shw-icon wx:elif="{{icon}}" name="{{icon}}" custom-class="shw-grid-item__icon" />
+  <view wx:if="{{value !== ''}}" class="shw-grid-item__value">{{value}}</view>
+ </shw-badge><view wx:if="{{text}}" class="shw-grid-item__text">{{text}}</view><slot /></view>
+</view>

@@ -1,0 +1,7 @@
+<view
+  wx:if="{{display}}"
+  class="shw-overlay shw-overlay--{{phase}} custom-class"
+  style="z-index: {{zIndex}}; transition-duration: {{duration}}s; {{customStyle}}"
+  bindtap="onTap"
+  catchtouchmove="{{lockScroll ? 'noop' : ''}}"
+><slot /></view>

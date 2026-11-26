@@ -1,0 +1,23 @@
+<shw-button wx:if="{{showTrigger}}" type="primary" round text="{{triggerText}}" icon="{{resolvedTriggerIcon}}" disabled="{{triggerDisabled || closing}}" bind:click="open" />
+<shw-popup show="{{visible}}" position="bottom" round safe-area-inset-bottom z-index="{{zIndex}}" portal-style="{{portalStyle}}" custom-style="background:var(--shw-more-menu-bg, var(--shw-bg));max-height:80vh;overflow:hidden;{{customStyle}}" close-on-click-overlay="{{false}}" bind:clickOverlay="overlay" bind:closed="closed">
+  <view class="shw-more-menu">
+    <view class="shw-more-menu__head">
+      <view class="shw-more-menu__handle" />
+      <view wx:if="{{title}}" class="shw-more-menu__title">{{title}}</view>
+    </view>
+    <view class="shw-more-menu__scroll">
+      <view class="shw-more-menu__groups">
+        <view wx:for="{{groups}}" wx:for-item="group" wx:key="index" class="shw-more-menu__group {{group.danger ? 'shw-more-menu__group--danger' : ''}}">
+          <view wx:for="{{group.entries}}" wx:for-item="entry" wx:key="index" class="shw-more-menu__item {{entry.item.disabled ? 'shw-more-menu__item--disabled' : ''}}" hover-class="{{entry.item.disabled || disabled ? 'none' : 'shw-more-menu__item--active'}}" data-index="{{entry.index}}" bindtap="select" aria-role="button" aria-disabled="{{entry.item.disabled || disabled}}">
+            <shw-icon name="{{entry.item.icon}}" custom-class="shw-more-menu__icon" />
+            <view class="shw-more-menu__text">{{entry.item.text}}</view>
+            <shw-icon wx:if="{{!group.danger}}" name="chevron-right" custom-class="shw-more-menu__arrow" />
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="shw-more-menu__footer">
+      <view class="shw-more-menu__cancel" aria-role="button" aria-disabled="{{!visible || closing}}" bindtap="cancel">{{cancelText}}</view>
+    </view>
+  </view>
+</shw-popup>

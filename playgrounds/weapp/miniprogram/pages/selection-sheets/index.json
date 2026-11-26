@@ -1,0 +1,10 @@
+{
+  "usingComponents": {
+    "shw-layout": "/shw-mui/layout/index",
+    "shw-content-layout": "/shw-mui/content-layout/index",
+    "shw-section": "/shw-mui/section/index",
+    "shw-button": "/shw-mui/button/index",
+    "shw-selection-sheet": "/shw-mui/selection-sheet/index",
+    "shw-radio-group": "/shw-mui/radio-group/index"
+  }
+}

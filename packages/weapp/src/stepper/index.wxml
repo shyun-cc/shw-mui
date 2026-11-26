@@ -1,0 +1,5 @@
+<view class="shw-stepper">
+ <button class="shw-stepper__button" aria-label="减少" disabled="{{disabled || minusDisabled}}" bindtap="minus"><shw-icon name="arrow-left" /></button>
+ <input class="shw-stepper__input" value="{{text}}" type="{{integer ? 'number' : 'digit'}}" disabled="{{disabled || inputDisabled || !valid}}" bindinput="input" bindblur="commit" bindconfirm="commit" />
+ <button class="shw-stepper__button" aria-label="增加" disabled="{{disabled || plusDisabled}}" bindtap="plus"><shw-icon name="arrow-right" /></button><text wx:if="{{unit}}" class="shw-stepper__unit">{{unit}}</text>
+</view>

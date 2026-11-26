@@ -1,0 +1,19 @@
+@import "../list-picker/index.wxss";
+.shw-region-picker { color: var(--shw-text-primary); font-size: var(--shw-font-size-md); }
+.shw-region-picker__label { padding: 0 var(--shw-space-xxs) var(--shw-space-xs); color: var(--shw-text-secondary); font-size: var(--shw-picker-label-font-size, var(--shw-font-size-sm)); line-height: var(--shw-picker-label-line-height, inherit); }
+.shw-region-picker__trigger {
+  display: flex; align-items: center; box-sizing: border-box; min-height: var(--shw-picker-height, var(--shw-control-height-md)); padding: 0 var(--shw-field-padding, var(--shw-space-lg));
+  border: var(--shw-picker-border, none); border-radius: var(--shw-field-radius, var(--shw-radius)); background: var(--shw-field-bg); box-shadow: var(--shw-field-shadow, none);
+}
+.shw-region-picker__inline-label { flex: none; margin-right: var(--shw-space-xs); }
+.shw-region-picker__value { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.shw-region-picker--inline .shw-region-picker__value { text-align: right; }
+.shw-region-picker__value--placeholder, .shw-region-picker__icon { color: var(--shw-text-hint); }
+.shw-region-picker__icon { display: flex; align-items: center; margin-left: var(--shw-space-xs); }
+.shw-region-picker__arrow.shw-region-picker__arrow { line-height: inherit; vertical-align: top; }
+.shw-region-picker--disabled { opacity: var(--shw-picker-disabled-opacity, 0.5); }
+.shw-region-picker--disabled .shw-region-picker__trigger { background: var(--shw-picker-disabled-bg, var(--shw-field-bg)); box-shadow: none; }
+.shw-region-picker--disabled .shw-region-picker__value { color: var(--shw-picker-disabled-color, var(--shw-text-primary)); }
+.shw-region-picker--disabled .shw-region-picker__value--placeholder, .shw-region-picker--disabled .shw-region-picker__icon { color: var(--shw-picker-disabled-color, var(--shw-text-hint)); }
+
+.shw-region-picker__state { display: flex; align-items: center; justify-content: center; gap: var(--shw-space-sm); min-height: calc(var(--shw-control-height-md) * 6); color: var(--shw-text-secondary); }

@@ -1,0 +1,14 @@
+@import "../list-picker/index.wxss";
+.shw-range-calendar__value { display: flex; align-items: center; gap: var(--shw-range-calendar-gap, var(--shw-space-xs)); }
+/* 起止两段默认各占一半、左对齐；--shw-range-calendar-part-flex: none 时按内容宽度 */
+.shw-range-calendar__part { flex: var(--shw-range-calendar-part-flex, 1); min-width: 0; text-align: var(--shw-range-calendar-part-align, center); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.shw-range-calendar__sep { flex: none; padding: var(--shw-range-calendar-sep-padding, 0 var(--shw-space-sm)); color: var(--shw-text-hint); }
+/* 预设：等分方角块；状态行 */
+.shw-range-calendar__presets { display: flex; gap: calc(var(--shw-space) * 1.5); padding: calc(var(--shw-space) * 2.5) var(--shw-space-md) calc(var(--shw-space) * 0.5); }
+.shw-range-calendar__preset {
+  display: flex; flex: 1; align-items: center; justify-content: center; box-sizing: border-box; min-width: 0; height: calc(var(--shw-space) * 7); padding: 0;
+  border: 1px solid var(--shw-border); border-radius: calc(var(--shw-space) * 1.5); background: var(--shw-bg-tertiary);
+}
+.shw-range-calendar__preset-text { overflow: hidden; color: var(--shw-text-secondary); font-size: var(--shw-font-size-sm); white-space: nowrap; text-overflow: ellipsis; }
+.shw-range-calendar__preset--active { background: var(--shw-primary-light); }
+.shw-range-calendar__status { padding: calc(var(--shw-space) * 2.5) var(--shw-space-md); text-align: center; color: var(--shw-text-hint); font-size: calc(var(--shw-font-size-md) - 1px); }

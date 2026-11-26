@@ -1,0 +1,33 @@
+<root-portal>
+  <shw-overlay
+    wx:if="{{overlay}}"
+    custom-class="shw-popup-overlay {{portalThemeClass}}"
+    show="{{show}}"
+    z-index="{{zIndex}}"
+    duration="{{duration}}"
+    lock-scroll="{{lockScroll}}"
+    custom-style="{{portalThemeStyle}}; {{portalStyle}}; {{overlayStyle}}"
+    bind:click="onClickOverlay"
+  />
+  <view
+    wx:if="{{inited}}"
+    hidden="{{!display}}"
+    class="shw-popup shw-popup--{{position}} shw-popup--{{phase}} {{round ? 'shw-popup--round' : ''}} {{safeAreaInsetTop ? 'shw-popup--safe-top' : ''}} {{safeAreaInsetBottom ? 'shw-popup--safe-bottom' : ''}} {{portalThemeClass}} custom-class"
+    style="z-index: {{zIndex + 1}}; transition-duration: {{duration}}s; {{portalThemeStyle}}; {{portalStyle}}; {{customStyle}}"
+  >
+    <slot wx:if="{{customHeader}}" name="header" />
+    <view wx:elif="{{showToolbar || title}}" class="shw-popup__toolbar">
+      <shw-button wx:if="{{showToolbar}}" text="{{cancelText}}" disabled="{{confirmLoading}}" bind:click="cancel" />
+      <view class="shw-popup__title">{{title}}</view>
+      <shw-button wx:if="{{showToolbar}}" text="{{confirmText}}" type="primary" loading="{{confirmLoading}}" disabled="{{confirmDisabled}}" bind:click="confirm" />
+    </view>
+    <view class="shw-popup__content {{showToolbar || title || customHeader || customFooter ? 'shw-popup__content--scroll' : ''}}"><slot /></view>
+    <view class="shw-popup__footer"><slot name="footer" /></view>
+    <shw-icon
+      wx:if="{{closeable}}"
+      name="{{closeIcon}}"
+      custom-class="shw-popup__close shw-popup__close--{{closeIconPosition}}"
+      bind:click="onClickClose"
+    />
+  </view>
+</root-portal>

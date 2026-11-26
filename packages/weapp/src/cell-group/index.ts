@@ -1,0 +1,1 @@
+Component({ options: { virtualHost: true, styleIsolation: 'apply-shared' }, externalClasses: ['custom-class'], properties: { title: String, inset: Boolean, border: { type: Boolean, value: true }, customStyle: String } })

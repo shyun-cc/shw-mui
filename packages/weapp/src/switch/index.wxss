@@ -1,0 +1,6 @@
+.shw-switch { --shw-switch-unit: var(--shw-switch-size, calc(var(--shw-control-height-md) * 0.7)); display: inline-flex; align-items: center; box-sizing: border-box; flex: none; width: calc(var(--shw-switch-unit) * 1.8); height: var(--shw-switch-unit); padding: var(--shw-space-xxs); border: 0; margin: 0; border-radius: var(--shw-radius-round); background: var(--shw-switch-inactive-bg, var(--shw-bg-tertiary)); cursor: pointer; transition: background var(--shw-switch-transition, 0.2s); }
+.shw-switch.shw-switch { flex: none; }
+.shw-switch--on { background: var(--shw-switch-active-bg, var(--shw-primary)); }
+.shw-switch--disabled { opacity: 0.5; cursor: default; }
+.shw-switch__thumb { display: flex; align-items: center; justify-content: center; width: calc(var(--shw-switch-unit) - var(--shw-space-xxs) * 2); height: calc(var(--shw-switch-unit) - var(--shw-space-xxs) * 2); border-radius: var(--shw-radius-round); background: var(--shw-switch-thumb-bg, var(--shw-surface)); box-shadow: var(--shw-shadow); color: var(--shw-primary); transition: transform var(--shw-switch-transition, 0.2s); }
+.shw-switch--on .shw-switch__thumb { transform: translateX(calc(var(--shw-switch-unit) * 0.8)); }

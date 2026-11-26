@@ -1,0 +1,93 @@
+<page-meta page-style="{{themeStyle}}" />
+<shw-layout title="{{editing ? '编辑楼栋' : '新增楼栋'}}" lock-viewport="{{true}}" back-fallback-url="/pages/list/index">
+  <shw-content-layout use-footer-slot="{{true}}">
+    <view class="pg-edit">
+      <shw-section title="签约渠道" card="{{false}}">
+        <shw-radio-group options="{{signingChannels}}" value="{{signingChannel}}" type="button" shape="square" columns="{{2}}" bind:change="onSigningChannel" />
+      </shw-section>
+      <shw-section title="基本信息" card="{{false}}">
+        <shw-form id="form" model="{{form}}" rules="{{rules}}">
+          <shw-form-item label="楼栋名称" prop="name">
+            <shw-input value="{{form.name}}" maxlength="{{30}}" placeholder="请输入楼栋名称" data-key="name" bind:input="onInput" />
+          </shw-form-item>
+          <shw-form-item label="楼栋编码" hint="编码由系统生成，不可修改">
+            <shw-input value="{{form.code}}" disabled placeholder="保存后自动生成" />
+          </shw-form-item>
+          <shw-form-item label="联系电话" prop="phone">
+            <shw-phone-input value="{{form.phone}}" placeholder="请输入 11 位手机号" data-key="phone" bind:input="onInput" />
+          </shw-form-item>
+          <shw-form-item label="短信验证码">
+            <view class="pg-edit__code">
+              <shw-input custom-class="pg-edit__code-input" value="{{form.code2}}" placeholder="请输入验证码" data-key="code2" bind:input="onInput" />
+              <shw-code-button id="codeButton" bind:send="onSendCode" />
+            </view>
+          </shw-form-item>
+          <shw-form-item label="所在地区" hint="演示数据：普通省市区、直辖市街道、直筒市与二级地址">
+            <shw-region-picker id="regionPicker" value="{{form.region}}" clearable bind:change="onRegion" />
+          </shw-form-item>
+          <shw-form-item label="详细地址">
+            <shw-input type="textarea" value="{{form.address}}" maxlength="{{100}}" placeholder="请输入详细地址" data-key="address" bind:input="onInput" />
+          </shw-form-item>
+        </shw-form>
+      </shw-section>
+
+      <shw-section title="归属与时间" card="{{false}}">
+        <shw-form model="{{form}}">
+          <shw-form-item label="所属房东" required>
+            <shw-remote-picker id="landlord" value="{{form.landlord}}" title="选择房东" placeholder="请选择房东" label-key="name" sub-label-key="phone" data-key="landlord" bind:change="onPick" />
+          </shw-form-item>
+          <shw-form-item label="品牌分组">
+            <shw-list-picker value="{{form.brand}}" options="{{brands}}" title="选择品牌分组" placeholder="请选择品牌分组" clearable data-key="brand" bind:change="onPick" />
+          </shw-form-item>
+          <shw-form-item label="建成日期">
+            <shw-calendar value="{{form.built}}" placeholder="请选择建成日期" clearable data-key="built" bind:change="onValue" />
+          </shw-form-item>
+          <shw-form-item label="交付时间">
+            <shw-calendar value="{{form.delivery}}" time="minute" title="选择交付时间" placeholder="请选择交付时间" clearable data-key="delivery" bind:change="onValue" />
+          </shw-form-item>
+          <shw-form-item label="交付时间（秒）">
+            <shw-calendar value="{{form.deliverySecond}}" time="second" title="选择交付时间" placeholder="请选择交付时间（精确到秒）" clearable data-key="deliverySecond" bind:change="onValue" />
+          </shw-form-item>
+          <shw-form-item label="招租期">
+            <shw-range-calendar value="{{form.period}}" clearable data-key="period" bind:change="onValue" />
+          </shw-form-item>
+          <shw-form-item label="首个账期">
+            <shw-month-picker value="{{form.month}}" placeholder="请选择账期" data-key="month" bind:change="onValue" />
+          </shw-form-item>
+          <shw-form-item label="每日抄表时间">
+            <shw-time-picker value="{{form.readAt}}" placeholder="请选择时间" data-key="readAt" bind:change="onValue" />
+          </shw-form-item>
+        </shw-form>
+      </shw-section>
+
+      <shw-section title="费用与设置" card="{{false}}">
+        <shw-form model="{{form}}">
+          <view class="pg-edit__notice"><shw-notice-bar wrapable text="单价通过数字键盘录入，最多保留 4 位小数。" /></view>
+          <shw-form-item label="电费单价（元/度）">
+            <view class="pg-edit__tap {{keyboard === 'price' ? 'pg-edit__tap--active' : ''}}" data-target="price" bindtap="openKeyboard"><shw-input value="{{form.price}}" readonly placeholder="请输入电费单价" /></view>
+          </shw-form-item>
+          <shw-form-item label="房东身份证号">
+            <view class="pg-edit__tap {{keyboard === 'idcard' ? 'pg-edit__tap--active' : ''}}" data-target="idcard" bindtap="openKeyboard"><shw-input value="{{form.idcard}}" readonly placeholder="请输入身份证号" /></view>
+          </shw-form-item>
+          <shw-form-item label="配套设施">
+            <shw-multi-picker options="{{facilities}}" value="{{form.facilities}}" title="选择配套设施" placeholder="请选择配套设施" bind:change="onFacilities" />
+          </shw-form-item>
+          <shw-form-item label="启用楼栋" control-card>
+            <shw-radio-group options="{{enabledOptions}}" value="{{form.enabled}}" type="button" shape="square" columns="{{2}}" data-key="enabled" bind:change="onValue" />
+          </shw-form-item>
+          <shw-form-item label="楼栋照片">
+            <shw-uploader file-list="{{photos}}" max-count="{{3}}" bind:select="onSelect" bind:delete="onDelete" />
+          </shw-form-item>
+        </shw-form>
+      </shw-section>
+    </view>
+
+    <shw-submit-bar slot="footer" text="{{editing ? '保存修改' : '确认创建'}}" bind:click="submit" />
+  </shw-content-layout>
+
+  <shw-number-keyboard show="{{keyboard === 'price'}}" title="电费单价" description="整数最多 6 位，最多 4 位小数" value="{{form.price}}"
+    max-integer-length="{{6}}" decimal-length="{{4}}" data-key="price" bind:input="onKeyboard" bind:confirm="closeKeyboard" bind:cancel="closeKeyboard" bind:close="closeKeyboard" />
+  <shw-number-keyboard type="idcard" show="{{keyboard === 'idcard'}}" title="房东身份证号" description="最多 18 位，X 只能在最后一位" value="{{form.idcard}}"
+    data-key="idcard" bind:input="onKeyboard" bind:confirm="closeKeyboard" bind:cancel="closeKeyboard" bind:close="closeKeyboard" />
+</shw-layout>
+<shw-feedback-host />

@@ -1,0 +1,5 @@
+<view class="shw-result shw-result--{{type}}">
+ <slot wx:if="{{useIconSlot}}" name="icon" /><shw-icon wx:else name="{{type === 'success' ? 'success' : type === 'warning' ? 'warning' : type === 'error' ? 'fail' : 'info'}}" custom-class="shw-result__icon" />
+ <view wx:if="{{title}}" class="shw-result__title">{{title}}</view><view wx:if="{{description}}" class="shw-result__description">{{description}}</view>
+ <slot name="extra" /><slot name="actions" />
+</view>

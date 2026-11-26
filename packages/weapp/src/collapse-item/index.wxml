@@ -1,0 +1,4 @@
+<view class="shw-collapse-item {{expanded ? 'shw-collapse-item--open' : ''}} {{disabled ? 'shw-collapse-item--disabled' : ''}}">
+ <view class="shw-collapse-item__header" bindtap="toggle" aria-role="button" aria-expanded="{{expanded}}" aria-disabled="{{disabled}}"><view class="shw-collapse-item__title"><slot wx:if="{{useTitleSlot}}" name="title" /><text wx:else>{{title}}</text></view><view class="shw-collapse-item__extra"><slot wx:if="{{useExtraSlot}}" name="extra" /><text wx:else>{{value}}</text></view><shw-icon name="arrow-down" custom-class="shw-collapse-item__arrow" /></view>
+ <view class="shw-collapse-item__body" aria-hidden="{{!expanded}}"><view class="shw-collapse-item__inner"><view class="shw-collapse-item__content"><slot /></view></view></view>
+</view>

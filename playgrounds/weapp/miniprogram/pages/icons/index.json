@@ -1,0 +1,11 @@
+{
+  "usingComponents": {
+    "shw-layout": "/shw-mui/layout/index",
+    "shw-content-layout": "/shw-mui/content-layout/index",
+    "shw-search-bar": "/shw-mui/search-bar/index",
+    "shw-section": "/shw-mui/section/index",
+    "shw-grid": "/shw-mui/grid/index",
+    "shw-grid-item": "/shw-mui/grid-item/index",
+    "shw-empty": "/shw-mui/empty/index"
+  }
+}

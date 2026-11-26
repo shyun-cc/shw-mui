@@ -1,0 +1,19 @@
+<view class="shw-picker custom-class">
+  <view wx:if="{{showToolbar}}" class="shw-picker__toolbar">
+    <view class="shw-picker__cancel" bindtap="onCancel">{{cancelButtonText}}</view>
+    <view class="shw-picker__title">{{title}}<slot name="title" /></view>
+    <view class="shw-picker__confirm" bindtap="onConfirm">{{confirmButtonText}}</view>
+  </view>
+  <view class="shw-picker__columns" style="--shw-picker-rows: {{visibleOptionNum}}; --shw-picker-pad: {{(visibleOptionNum - 1) / 2}}">
+    <picker-view class="shw-picker__view" value="{{indexes}}" indicator-class="shw-picker__indicator" mask-class="shw-picker__mask" bindchange="onChange">
+      <picker-view-column aria-label="{{columnLabels[colIndex] || '第' + (colIndex + 1) + '列'}}" wx:for="{{cols}}" wx:for-item="col" wx:for-index="colIndex" wx:key="index">
+        <view wx:for="{{col}}" wx:for-item="opt" wx:key="value" class="shw-picker__option {{opt.disabled ? 'shw-picker__option--disabled' : ''}} {{index === indexes[colIndex] ? 'shw-picker__option--selected' : ''}}">
+          <view class="shw-picker__label-window {{marquee[colIndex + '-' + index] ? 'shw-picker__label-window--overflow' : ''}}" data-key="{{colIndex + '-' + index}}">
+            <view class="shw-picker__label {{marquee[colIndex + '-' + index] ? 'shw-picker__label--moving' : ''}}" style="--shw-picker-travel: -{{marquee[colIndex + '-' + index].distance || 0}}px; --shw-picker-duration: {{marquee[colIndex + '-' + index].duration || 4}}s">{{opt.text}}</view>
+          </view>
+        </view>
+      </picker-view-column>
+    </picker-view>
+    <view wx:if="{{loading}}" class="shw-picker__loading"><shw-loading /></view>
+  </view>
+</view>

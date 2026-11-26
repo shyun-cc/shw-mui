@@ -1,0 +1,20 @@
+<view class="shw-layout {{fullHeight ? 'shw-layout--full' : ''}} {{lockViewport ? 'shw-layout--lock' : ''}} {{state === 'ok' ? 'shw-layout--ok' : ''}} custom-class">
+  <view class="shw-layout__head">
+    <shw-status-bar wx:if="{{statusBar}}" height="{{statusBarHeight}}" custom-style="{{navbarStyle}}" />
+    <shw-nav-bar
+      wx:if="{{navbar}}" title="{{title}}" left-arrow="{{showBack}}" left-arrow-icon="{{hasHistory ? backIcon : 'home'}}" border="{{navbarBorder}}"
+      left-arrow-shape="{{leftArrowShape}}" custom-style="{{navbarStyle}}" title-style="{{titleStyle}}" bind:clickLeft="onBack"
+    >
+      <slot name="nav-right" slot="right" />
+    </shw-nav-bar>
+  </view>
+  <view class="shw-layout__content">
+    <block wx:if="{{state === 'ok'}}"><slot /></block>
+    <block wx:elif="{{state === 'loading'}}"><slot wx:if="{{useLoadingSlot}}" name="loading" /><shw-loading-view wx:else message="{{loadingText}}" /></block>
+    <block wx:elif="{{state === 'empty'}}"><slot wx:if="{{useEmptySlot}}" name="empty" /><shw-empty wx:else description="{{emptyText}}" /></block>
+    <block wx:elif="{{state === 'error'}}"><slot wx:if="{{useErrorSlot}}" name="error" /><shw-error-view wx:else message="{{errorText}}" retry-text="{{retryText}}" bind:retry="onRetry" /></block>
+    <block wx:else><slot wx:if="{{useForbiddenSlot}}" name="forbidden" /><shw-forbidden-view wx:else message="{{forbiddenText}}" /></block>
+  </view>
+  <view wx:if="{{useFooterSlot}}" class="shw-layout__footer"><slot name="footer" /></view>
+  <shw-feedback-host portal-style="{{portalStyle}}" />
+</view>

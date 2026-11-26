@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "shw-layout": "/shw-mui/layout/index",
+    "shw-content-layout": "/shw-mui/content-layout/index",
+    "shw-section": "/shw-mui/section/index",
+    "shw-checkbox": "/shw-mui/checkbox/index"
+  }
+}

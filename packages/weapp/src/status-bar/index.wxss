@@ -1,0 +1,1 @@
+.shw-status-bar { background: var(--shw-nav-bar-bg, var(--shw-primary)); }

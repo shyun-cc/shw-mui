@@ -1,0 +1,1 @@
+{ "component": true, "usingComponents": { "shw-popup": "../popup/index", "shw-button": "../button/index" } }

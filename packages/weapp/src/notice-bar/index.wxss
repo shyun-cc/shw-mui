@@ -1,0 +1,12 @@
+
+.shw-notice-bar { display: flex; align-items: center; gap: var(--shw-space-sm); padding: var(--shw-notice-padding, var(--shw-space-md)); border-radius: var(--shw-notice-radius, var(--shw-radius)); background: var(--shw-info-light); color: var(--shw-text-primary); font-size: var(--shw-font-size-sm); --shw-notice-tone: var(--shw-info); }
+.shw-notice-bar--warning { background: var(--shw-warning-light); --shw-notice-tone: var(--shw-warning); }
+.shw-notice-bar--danger { background: var(--shw-error-light); --shw-notice-tone: var(--shw-error); }
+.shw-notice-bar--success { background: var(--shw-success-light); --shw-notice-tone: var(--shw-success); }
+.shw-notice-bar__icon { flex: none; color: var(--shw-notice-tone); }
+.shw-notice-bar__viewport { flex: 1; min-width: 0; overflow: hidden; }
+.shw-notice-bar__content { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.shw-notice-bar__content--wrap { white-space: normal; overflow-wrap: anywhere; }
+.shw-notice-bar__content--scroll { display: inline-block; overflow: visible; animation: shw-notice-scroll var(--shw-notice-duration, 20s) linear infinite; }
+.shw-notice-bar__close { flex: none; display: flex; align-items: center; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+@keyframes shw-notice-scroll { from { transform: translateX(100%); } to { transform: translateX(-100%); } }

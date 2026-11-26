@@ -1,0 +1,9 @@
+.pg-home { height: 100%; }
+.pg-home__inner { padding-top: var(--shw-space-md); }
+.pg-home__theme { padding: var(--shw-space-md) var(--shw-space-lg); }
+.pg-home__label { margin: var(--shw-space-xs) 0 var(--shw-space-sm); color: var(--shw-text-secondary); font-size: var(--shw-font-size-sm); }
+/* 入口图标为演示占位（业务图标不归组件库）：主题浅色圆底 + 首字 */
+.pg-home__icon {
+  display: flex; align-items: center; justify-content: center; width: calc(var(--shw-space) * 10); height: calc(var(--shw-space) * 10);
+  border-radius: var(--shw-radius-round); background: var(--shw-primary-light); color: var(--shw-primary); font-size: var(--shw-font-size-lg); font-weight: var(--shw-font-weight-bold);
+}

@@ -1,0 +1,25 @@
+.shw-loading { display: inline-flex; align-items: center; color: var(--shw-text-hint); }
+.shw-loading--vertical { flex-direction: column; }
+.shw-loading__icon { position: relative; display: inline-block; width: var(--shw-loading-size); height: var(--shw-loading-size); color: inherit; }
+.shw-loading__icon--circular { animation: shw-rotate 1s linear infinite; }
+/* 微信 WXSS 不便内联 SVG：用四分之三边框的圆环模拟环形 */
+.shw-loading__ring { box-sizing: border-box; width: 100%; height: 100%; border-radius: var(--shw-radius-round); border: calc(var(--shw-loading-size) / 12) solid currentColor; border-top-color: transparent; }
+.shw-loading__icon--spinner { animation: shw-rotate 0.8s steps(12) infinite; }
+.shw-loading__dot { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+.shw-loading__dot::before { content: ''; display: block; width: 8%; height: 25%; margin: 0 auto; border-radius: var(--shw-radius-round); background: currentColor; }
+.shw-loading__dot--0 { transform: rotate(30deg); opacity: 1.0; }
+.shw-loading__dot--1 { transform: rotate(60deg); opacity: 0.92; }
+.shw-loading__dot--2 { transform: rotate(90deg); opacity: 0.85; }
+.shw-loading__dot--3 { transform: rotate(120deg); opacity: 0.77; }
+.shw-loading__dot--4 { transform: rotate(150deg); opacity: 0.7; }
+.shw-loading__dot--5 { transform: rotate(180deg); opacity: 0.62; }
+.shw-loading__dot--6 { transform: rotate(210deg); opacity: 0.54; }
+.shw-loading__dot--7 { transform: rotate(240deg); opacity: 0.47; }
+.shw-loading__dot--8 { transform: rotate(270deg); opacity: 0.39; }
+.shw-loading__dot--9 { transform: rotate(300deg); opacity: 0.32; }
+.shw-loading__dot--10 { transform: rotate(330deg); opacity: 0.24; }
+.shw-loading__dot--11 { transform: rotate(360deg); opacity: 0.16; }
+.shw-loading__text { margin-left: var(--shw-space-sm); font-size: var(--shw-font-size-md); color: inherit; }
+.shw-loading__text:empty { display: none; }
+.shw-loading--vertical .shw-loading__text { margin: var(--shw-space-sm) 0 0; }
+@keyframes shw-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }

@@ -1,0 +1,1 @@
+<view class="shw-form custom-class"><slot /></view>

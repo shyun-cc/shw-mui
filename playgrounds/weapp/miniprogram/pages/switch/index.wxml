@@ -1,0 +1,20 @@
+<page-meta page-style="{{themeStyle}}" />
+<shw-layout title="Switch 开关" lock-viewport="{{true}}" back-fallback-url="/pages/home/index">
+  <shw-content-layout>
+    <view class="pg-switch">
+      <shw-section title="表单开关">
+        <shw-form model="{{form}}"><shw-form-item label="接收通知" prop="enabled"><shw-switch model:value="{{form.enabled}}" /></shw-form-item></shw-form>
+        <view class="pg-switch__hint">当前值：{{form.enabled}}</view>
+      </shw-section>
+      <shw-section title="自定义值与尺寸">
+        <view class="pg-switch__row"><shw-switch model:value="{{customValue}}" active-value="{{1}}" inactive-value="{{0}}" size="{{32}}" /><text>当前值：{{customValue}}（0 / 1）</text></view>
+      </shw-section>
+      <shw-section title="禁用与加载">
+        <view class="pg-switch__row"><shw-switch disabled /><shw-switch value="{{true}}" disabled /><shw-switch value="{{true}}" loading /></view>
+      </shw-section>
+      <shw-section title="异步拦截">
+        <view class="pg-switch__row"><shw-switch model:value="{{blocked}}" loading="{{saving}}" bind:change="onBlockedChange" /><text>等待后回写原值；保存期间禁止重复切换。</text></view>
+      </shw-section>
+    </view>
+  </shw-content-layout>
+</shw-layout>

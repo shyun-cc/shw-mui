@@ -1,0 +1,5 @@
+<view class="shw-content-layout custom-class">
+  <view wx:if="{{useHeaderSlot}}" class="shw-content-layout__header"><slot name="header" /></view>
+  <scroll-view class="shw-content-layout__body" scroll-y="{{bodyScrollY}}" lower-threshold="{{lowerThreshold}}" bindscrolltolower="onLower"><slot /></scroll-view>
+  <view wx:if="{{useFooterSlot}}" class="shw-content-layout__footer"><slot name="footer" /></view>
+</view>

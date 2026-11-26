@@ -1,0 +1,1 @@
+{ "component": true, "usingComponents": { "shw-button": "../button/index", "shw-overlay": "../overlay/index", "shw-icon": "../icon/index" } }

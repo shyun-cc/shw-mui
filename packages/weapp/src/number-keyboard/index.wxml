@@ -1,0 +1,31 @@
+<shw-popup show="{{show}}" position="bottom" round safe-area-inset-bottom overlay="{{overlay}}" lock-scroll="{{overlay}}" z-index="{{zIndex}}"
+  close-on-click-overlay="{{false}}" bind:clickOverlay="onClickOverlay"
+  custom-class="custom-class" portal-style="{{portalStyle}}" custom-style="box-shadow: var(--shw-number-keyboard-shadow, var(--shw-shadow-elevated)); {{customStyle}}">
+  <view class="shw-number-keyboard">
+    <view class="shw-number-keyboard__head">
+      <view class="shw-number-keyboard__heading">
+        <text wx:if="{{title}}" class="shw-number-keyboard__title">{{title}}</text>
+        <text wx:if="{{description}}" class="shw-number-keyboard__description">{{description}}</text>
+      </view>
+      <shw-button custom-class="shw-number-keyboard__close" size="small" plain text="{{closeText}}" bind:click="onClose" />
+    </view>
+    <view class="shw-number-keyboard__display {{errorMessage ? 'shw-number-keyboard__display--error' : ''}}">
+      <text class="shw-number-keyboard__value {{value ? '' : 'shw-number-keyboard__value--placeholder'}}">{{value || placeholder}}</text>
+      <text wx:if="{{errorMessage}}" class="shw-number-keyboard__error">{{errorMessage}}</text>
+    </view>
+    <view class="shw-number-keyboard__keys">
+      <view wx:for="{{keys}}" wx:for-item="key" wx:key="*this" class="shw-number-keyboard__key-cell">
+        <shw-button wx:if="{{key !== '.' || showDecimal}}" custom-class="shw-number-keyboard__key {{key === 'delete' ? 'shw-number-keyboard__key--function' : ''}}"
+          custom-style="width: 100%; height: var(--shw-number-keyboard-key-height, var(--shw-control-height-lg)); padding: 0; font-size: {{key === 'delete' ? 'var(--shw-font-size-lg)' : 'var(--shw-number-keyboard-key-font-size, var(--shw-font-size-xxl))'}}"
+          text="{{key === 'delete' ? '退格' : key}}" icon="{{key === 'delete' ? 'arrow-left' : ''}}" data-key="{{key}}" bind:click="onKey" />
+      </view>
+    </view>
+    <view class="shw-number-keyboard__footer">
+      <slot wx:if="{{useFooterSlot}}" name="footer" />
+      <view wx:else class="shw-number-keyboard__actions">
+        <view><shw-button block plain type="primary" text="{{cancelText}}" bind:click="onCancel" /></view>
+        <view><shw-button block type="primary" text="{{confirmText}}" bind:click="onConfirm" /></view>
+      </view>
+    </view>
+  </view>
+</shw-popup>

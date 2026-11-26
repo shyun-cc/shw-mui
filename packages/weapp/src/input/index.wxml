@@ -1,0 +1,30 @@
+<view class="shw-input shw-input--{{size}} shw-input--card {{type === 'textarea' ? 'shw-input--textarea' : ''}} {{error || errorMessage ? 'shw-input--error' : ''}} {{disabled ? 'shw-input--disabled' : ''}} {{readonly && !disabled ? 'shw-input--readonly' : ''}} {{active && !disabled ? 'shw-input--active' : ''}} custom-class">
+  <view class="shw-input__body">
+    <view wx:if="{{leftIcon}}" class="shw-input__icon" bindtap="onClickLeft"><shw-icon name="{{leftIcon}}" /></view>
+    <slot name="left-icon" />
+    <view wx:if="{{clickable}}" class="shw-input__control shw-input__control--clickable {{!text ? 'shw-input__click-placeholder' : ''}}" style="text-align:{{inputAlign}};justify-content:{{inputAlign === 'right' ? 'flex-end' : inputAlign === 'center' ? 'center' : 'flex-start'}}" bindtap="onClickInput">{{clickText || placeholder}}</view>
+    <textarea
+      wx:elif="{{type === 'textarea'}}"
+      class="shw-input__control shw-input__control--textarea {{autosize ? '' : 'shw-input__control--fixed'}}"
+      style="text-align: {{inputAlign}}; {{autosize ? 'min-height: ' : 'height: '}}{{minHeight}}"
+      value="{{text}}" placeholder="{{placeholder}}" placeholder-class="shw-input__placeholder"
+      disabled="{{disabled || readonly}}" maxlength="{{maxlength}}" auto-height="{{autosize}}"
+      bindinput="onInput" bindfocus="onFocus" bindblur="onBlur" bindconfirm="onConfirm" bindtap="onClickInput"
+    />
+    <input
+      wx:else
+      class="shw-input__control"
+      style="text-align: {{inputAlign}}"
+      type="{{nativeType}}" password="{{type === 'password' && !plain}}"
+      value="{{text}}" placeholder="{{placeholder}}" placeholder-class="shw-input__placeholder"
+      disabled="{{disabled || readonly}}" maxlength="{{maxlength}}"
+      bindinput="onInput" bindfocus="onFocus" bindblur="onBlur" bindconfirm="onConfirm" bindtap="onClickInput"
+    />
+    <view wx:if="{{showClear}}" class="shw-input__icon" catchtap="onClear"><shw-icon name="{{clearIcon}}" /></view>
+    <view wx:if="{{type === 'password' && showPassword}}" class="shw-input__icon" catchtap="togglePassword"><shw-icon name="{{plain ? 'eye-off' : 'eye'}}" /></view>
+    <view wx:if="{{rightIcon}}" class="shw-input__icon" bindtap="onClickRight"><shw-icon name="{{rightIcon}}" /></view>
+    <slot name="right-icon" />
+  </view>
+  <view wx:if="{{showWordLimit && maxlength >= 0}}" class="shw-input__limit">{{length}}/{{maxlength}}</view>
+  <view wx:if="{{errorMessage}}" class="shw-input__error" style="text-align: {{errorMessageAlign}}">{{errorMessage}}</view>
+</view>

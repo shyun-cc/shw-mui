@@ -1,0 +1,4 @@
+Component({ options: { virtualHost: true, styleIsolation: 'apply-shared', multipleSlots: true }, externalClasses: ['custom-class'],
+ properties: { autoClose: { type: Boolean, value: true }, showReset: { type: Boolean, value: true }, confirmLoading: Boolean, confirmDisabled: Boolean, customFooter: Boolean, show: Boolean, title: { type: String, value: '筛选条件' }, resetText: { type: String, value: '重置' }, confirmText: { type: String, value: '确认筛选' }, zIndex: { type: Number, value: 90 }, safeAreaInsetBottom: { type: Boolean, value: true }, customStyle: String, portalStyle: String },
+ methods: { reset() { if (!this.properties.confirmLoading) this.triggerEvent('reset') }, confirm() { if (this.properties.confirmLoading || this.properties.confirmDisabled) return; this.triggerEvent('confirm'); if (this.properties.autoClose) this.setData({ show: false }) }, close() { this.setData({ show: false }); this.triggerEvent('close') } }
+})

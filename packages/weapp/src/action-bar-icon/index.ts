@@ -1,0 +1,1 @@
+Component({ options: { virtualHost: true, styleIsolation: 'apply-shared' }, properties: { icon: String, text: String, badge: { type: null, value: '' }, dot: Boolean, disabled: Boolean }, methods: { click() { if (!this.properties.disabled) this.triggerEvent('click') } } })

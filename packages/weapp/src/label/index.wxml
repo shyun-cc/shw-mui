@@ -1,0 +1,1 @@
+<text class="shw-label custom-class"><text wx:if="{{required && requiredPosition !== 'after'}}" class="shw-label__required">*</text><slot /><text wx:if="{{colon}}">：</text><text wx:if="{{required && requiredPosition === 'after'}}" class="shw-label__required shw-label__required--after">*</text></text>

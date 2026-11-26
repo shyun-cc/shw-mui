@@ -1,0 +1,24 @@
+{
+  "name": "@shwkj/shw-mui-weapp",
+  "version": "0.33.1",
+  "description": "shw-mui 微信小程序原生自定义组件",
+  "miniprogram": "miniprogram_dist",
+  "files": [
+    "miniprogram_dist",
+    "LICENSE-lucide"
+  ],
+  "scripts": {
+    "build": "node scripts/sync-core.mjs && node ../../tools/check-style-literals.mjs src && node scripts/check-wxss.mjs src && node scripts/build.mjs && node scripts/check-wxss.mjs miniprogram_dist",
+    "typecheck": "node scripts/sync-core.mjs && tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@shwkj/shw-mui-core": "workspace:*"
+  },
+  "devDependencies": {
+    "miniprogram-api-typings": "^5.2.3",
+    "postcss": "8.5.28",
+    "postcss-selector-parser": "7.1.0",
+    "typescript": "~5.9.3"
+  },
+  "license": "MIT"
+}

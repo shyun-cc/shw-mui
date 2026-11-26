@@ -1,0 +1,4 @@
+<view class="shw-avatar {{shape === 'square' ? 'shw-avatar--square' : ''}}" style="{{style}}">
+ <image wx:if="{{src && !failed}}" src="{{src}}" mode="aspectFill" class="shw-avatar__image" binderror="onError" />
+ <text wx:elif="{{text}}" class="shw-avatar__text">{{text}}</text><shw-icon wx:elif="{{icon}}" name="{{icon}}" />
+</view>

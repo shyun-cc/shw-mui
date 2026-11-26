@@ -1,0 +1,11 @@
+
+.shw-swiper { position: relative; overflow: hidden; background: var(--shw-bg-secondary); touch-action: pan-y; }
+.shw-swiper__track { display: flex; height: 100%; transition-property: transform; transition-timing-function: ease; }
+.shw-swiper__slide { flex: 0 0 100%; min-width: 0; height: 100%; }
+.shw-swiper__image { display: block; width: 100%; height: 100%; object-fit: cover; }
+.shw-swiper__dots { position: absolute; bottom: var(--shw-space-sm); left: 0; right: 0; display: flex; justify-content: center; gap: var(--shw-space-xs); }
+.shw-swiper__dot { width: var(--shw-space-sm); height: var(--shw-space-sm); padding: 0; border: 0; border-radius: var(--shw-radius-round); background: var(--shw-text-on-primary); opacity: 0.5; }
+.shw-swiper__dot--active { background: var(--shw-primary); opacity: 1; }
+.shw-swiper__counter { position: absolute; right: var(--shw-space-sm); bottom: var(--shw-space-sm); padding: var(--shw-space-xxs) var(--shw-space-sm); border-radius: var(--shw-radius-round); background: var(--shw-overlay-bg); color: var(--shw-text-on-primary); font-size: var(--shw-font-size-xs); }
+
+.shw-swiper__content { height: 100%; }

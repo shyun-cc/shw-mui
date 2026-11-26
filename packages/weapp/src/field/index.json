@@ -1,0 +1,1 @@
+{ "component": true, "usingComponents": { "shw-label": "../label/index", "shw-input": "../input/index" } }

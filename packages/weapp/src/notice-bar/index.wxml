@@ -1,0 +1,5 @@
+<view wx:if="{{visible}}" class="shw-notice-bar shw-notice-bar--{{type}}">
+ <shw-icon wx:if="{{icon}}" name="{{icon}}" custom-class="shw-notice-bar__icon" />
+ <view class="shw-notice-bar__viewport"><view class="shw-notice-bar__content {{wrapable ? 'shw-notice-bar__content--wrap' : ''}} {{scrollable && !wrapable ? 'shw-notice-bar__content--scroll' : ''}}">{{text}}<slot /></view></view>
+ <view wx:if="{{closeable}}" class="shw-notice-bar__close" bindtap="close" aria-role="button" aria-label="关闭提示"><shw-icon name="close" /></view>
+</view>

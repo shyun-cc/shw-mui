@@ -1,0 +1,27 @@
+<view wx:if="{{toast && toast.mask}}" class="shw-toast-mask" catchtouchmove="noop" />
+<view wx:if="{{toast}}" class="shw-toast {{toast.icon !== 'none' ? 'shw-toast--icon' : ''}}">
+  <shw-loading wx:if="{{toast.icon === 'loading'}}" color="currentColor" custom-class="shw-toast__loading" />
+  <shw-icon wx:elif="{{toast.icon !== 'none'}}" name="{{toast.icon === 'success' ? 'success' : 'fail'}}" custom-class="shw-toast__icon" />
+  <view wx:if="{{toast.title}}" class="shw-toast__text">{{toast.title}}</view>
+</view>
+<shw-popup portal-style="{{portalStyle}}" show="{{!!modal}}" round close-on-click-overlay="{{false}}" z-index="{{2000}}">
+  <view wx:if="{{modal}}" class="shw-modal">
+    <view wx:if="{{modal.title}}" class="shw-modal__title">{{modal.title}}</view>
+    <view wx:if="{{modal.content && !modal.editable}}" class="shw-modal__content">{{modal.content}}</view>
+    <view wx:if="{{modal.editable}}" class="shw-modal__content"><shw-input value="{{input}}" placeholder="{{modal.placeholderText}}" maxlength="{{modal.maxlength}}" disabled="{{pending}}" bind:input="onInput" /></view>
+    <view wx:if="{{error}}" class="shw-modal__content">{{error}}</view>
+    <view class="shw-modal__footer">
+      <view wx:if="{{modal.showCancel}}" class="shw-modal__btn" hover-class="shw-modal__btn--active" data-value="false" bindtap="answer">{{modal.cancelText}}</view>
+      <view class="shw-modal__btn shw-modal__btn--confirm shw-modal__btn--{{modal.confirmType}}" hover-class="shw-modal__btn--active" data-value="true" bindtap="answer"><shw-loading wx:if="{{pending}}" size="1em" />{{modal.confirmText}}</view>
+    </view>
+  </view>
+</shw-popup>
+<shw-popup portal-style="{{portalStyle}}" show="{{!!sheet}}" position="bottom" round safe-area-inset-bottom z-index="{{2000}}" bind:clickOverlay="onSheetOverlay">
+  <view wx:if="{{sheet}}" class="shw-action-sheet">
+    <view wx:if="{{sheet.alertText}}" class="shw-action-sheet__alert">{{sheet.alertText}}</view>
+    <view wx:for="{{sheet.itemList}}" wx:key="index" class="shw-action-sheet__item {{item.icon ? 'shw-action-sheet__item--icon' : ''}} {{item.type === 'danger' ? 'shw-action-sheet__item--danger' : ''}} {{index === sheet.activeIndex ? 'shw-action-sheet__item--active' : ''}} {{item.disabled ? 'shw-action-sheet__item--disabled' : ''}}" hover-class="{{item.disabled ? 'none' : 'shw-modal__btn--active'}}" data-value="{{index}}" bindtap="answer"><shw-icon wx:if="{{item.icon}}" name="{{item.icon}}" custom-class="shw-action-sheet__icon" /><view class="{{item.icon ? 'shw-action-sheet__text' : ''}}">{{item.name}}<view wx:if="{{item.subname}}" class="shw-action-sheet__subname">{{item.subname}}</view></view><shw-icon wx:if="{{index === sheet.activeIndex}}" name="check" /></view>
+    <view class="shw-action-sheet__gap" />
+    <view wx:if="{{sheet.cancelButton}}" class="shw-action-sheet__cancel-button"><shw-button type="default" block round text="{{sheet.cancelText}}" bind:click="onSheetOverlay" /></view>
+    <view wx:else class="shw-action-sheet__item" hover-class="shw-modal__btn--active" data-value="-1" bindtap="answer">{{sheet.cancelText}}</view>
+  </view>
+</shw-popup>

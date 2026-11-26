@@ -1,0 +1,17 @@
+@import "../list-picker/index.wxss";
+
+/* 整行时间入口（#341）：不唤起键盘，打开独立滚轮弹层。 */
+.shw-calendar__time { flex: none; padding: var(--shw-space-xs) var(--shw-space-lg); border-top: 1px solid var(--shw-border); }
+.shw-calendar__time-open {
+  display: flex; align-items: center; box-sizing: border-box;
+  width: 100%; min-height: var(--shw-control-height-md);
+  margin: 0; padding: var(--shw-space-xs) var(--shw-space-lg);
+  border: 0; border-radius: var(--shw-radius-sm); background: var(--shw-bg-tertiary);
+  color: var(--shw-text-primary); font-size: var(--shw-font-size-md); font-weight: var(--shw-font-weight-regular); line-height: normal; text-align: left;
+}
+.shw-calendar__time-open::after { border: 0; }
+.shw-calendar__time-open--hover { background: var(--shw-bg-secondary); }
+.shw-calendar__time-label, .shw-calendar__time-arrow { flex: none; width: calc(var(--shw-space) * 8); }
+.shw-calendar__time-value { flex: 1; text-align: center; font-size: var(--shw-font-size-lg); }
+.shw-calendar__time-arrow { display: flex; justify-content: flex-end; color: var(--shw-text-hint); }
+.shw-calendar__time-open[disabled] { color: var(--shw-text-disabled); }

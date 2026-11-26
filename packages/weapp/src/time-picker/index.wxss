@@ -1,0 +1,17 @@
+@import "../list-picker/index.wxss";
+.shw-time-picker { color: var(--shw-text-primary); font-size: var(--shw-font-size-md); }
+.shw-time-picker__label { padding: 0 var(--shw-space-xxs) var(--shw-space-xs); color: var(--shw-text-secondary); font-size: var(--shw-picker-label-font-size, var(--shw-font-size-sm)); line-height: var(--shw-picker-label-line-height, inherit); }
+.shw-time-picker__trigger {
+  display: flex; align-items: center; box-sizing: border-box; min-height: var(--shw-picker-height, var(--shw-control-height-md)); padding: 0 var(--shw-field-padding, var(--shw-space-lg));
+  border: var(--shw-picker-border, none); border-radius: var(--shw-field-radius, var(--shw-radius)); background: var(--shw-field-bg); box-shadow: var(--shw-field-shadow, none);
+}
+.shw-time-picker__inline-label { flex: none; margin-right: var(--shw-space-xs); }
+.shw-time-picker__value { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.shw-time-picker--inline .shw-time-picker__value { text-align: right; }
+.shw-time-picker__value--placeholder, .shw-time-picker__icon { color: var(--shw-text-hint); }
+.shw-time-picker__icon { display: flex; align-items: center; margin-left: var(--shw-space-xs); }
+.shw-time-picker__arrow.shw-time-picker__arrow { line-height: inherit; vertical-align: top; }
+.shw-time-picker--disabled { opacity: var(--shw-picker-disabled-opacity, 0.5); }
+.shw-time-picker--disabled .shw-time-picker__trigger { background: var(--shw-picker-disabled-bg, var(--shw-field-bg)); box-shadow: none; }
+.shw-time-picker--disabled .shw-time-picker__value { color: var(--shw-picker-disabled-color, var(--shw-text-primary)); }
+.shw-time-picker--disabled .shw-time-picker__value--placeholder, .shw-time-picker--disabled .shw-time-picker__icon { color: var(--shw-picker-disabled-color, var(--shw-text-hint)); }

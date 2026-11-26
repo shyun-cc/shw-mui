@@ -1,0 +1,14 @@
+.shw-submit-bar { background: var(--shw-submit-bar-bg, var(--shw-surface)); box-shadow: var(--shw-submit-bar-shadow, var(--shw-shadow)); }
+.shw-submit-bar--safe { padding-bottom: env(safe-area-inset-bottom); }
+.shw-submit-bar__body { padding: var(--shw-submit-bar-padding, var(--shw-space-sm) var(--shw-space-lg)); }
+/* 提示区默认整行居中的统计/说明行（如“共 N 条”）；变量可改对齐、颜色、字号与底色 */
+.shw-submit-bar__tip {
+  box-sizing: border-box; width: 100%; padding-bottom: var(--shw-space-xs); text-align: var(--shw-submit-bar-tip-align, center);
+  color: var(--shw-submit-bar-tip-color, var(--shw-text-secondary)); font-size: var(--shw-submit-bar-tip-font-size, var(--shw-font-size-sm));
+  background: var(--shw-submit-bar-tip-bg, var(--shw-surface));
+}
+/* CSS variables cross component style isolation; Button customStyle still overrides flex. */
+.shw-submit-bar__actions { display: flex; gap: var(--shw-space-sm); --shw-button-flex: 1; --shw-button-min-width: 0; }
+.shw-submit-bar__actions > .shw-submit-bar__action { flex: 1; min-width: 0; }
+
+.shw-submit-bar__tip:empty { display: none; }

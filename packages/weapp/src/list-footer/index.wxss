@@ -1,0 +1,4 @@
+
+.shw-list-footer { display: flex; align-items: center; justify-content: center; gap: var(--shw-space-sm); padding: var(--shw-space-lg); color: var(--shw-text-hint); font-size: var(--shw-font-size-sm); }
+.shw-list-footer__button { padding: 0; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.shw-list-footer--divider::before, .shw-list-footer--divider::after { content: ''; flex: 1; height: 1px; background: var(--shw-divider); }

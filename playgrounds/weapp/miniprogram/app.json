@@ -1,0 +1,24 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/list/index",
+    "pages/detail/index",
+    "pages/edit/index",
+    "pages/icons/index",
+    "pages/multi-pickers/index",
+    "pages/checkbox-list/index",
+    "pages/selection-sheets/index",
+    "pages/switch/index"
+  ],
+  "window": {
+    "navigationStyle": "custom",
+    "navigationBarTitleText": "shw-mui",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F8F8F8"
+  },
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents",
+  "usingComponents": {
+    "shw-feedback-host": "/shw-mui/feedback-host/index"
+  }
+}

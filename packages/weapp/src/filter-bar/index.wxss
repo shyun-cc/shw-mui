@@ -1,0 +1,14 @@
+
+.shw-filter-bar { display: flex; align-items: center; flex-wrap: wrap; gap: var(--shw-filter-bar-gap, var(--shw-space-sm));
+  padding: var(--shw-filter-bar-padding, var(--shw-space-sm) var(--shw-space-lg) calc(var(--shw-space) * 2.5)); }
+/* 排序/筛选入口默认主色描边 + 主色文字（只作用于两个入口，不影响 extra 插槽） */
+.shw-filter-bar__control { --shw-border: var(--shw-filter-bar-border-color, var(--shw-primary)); --shw-text-primary: var(--shw-filter-bar-color, var(--shw-primary)); }
+.shw-filter-bar__extra { margin-left: auto; min-width: 0; }
+.shw-filter-bar__extra:empty { display: none; }
+.shw-filter-bar--block .shw-filter-bar__control { flex: 1; min-width: 0; }
+.shw-filter-bar--block .shw-filter-bar__badge { display: block; width: 100%; }
+
+.shw-filter-bar__filter-content { display: inline-flex; align-items: center; max-width: 100%; vertical-align: middle; }
+.shw-filter-bar__label { position: relative; display: inline-block; min-width: 0; }
+.shw-filter-bar__label-text { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.shw-filter-bar__dot { position: absolute; top: 0; right: 0; transform: translateY(-100%); width: calc(var(--shw-space-sm) * 0.75); height: calc(var(--shw-space-sm) * 0.75); border-radius: var(--shw-radius-round); background: var(--shw-error); pointer-events: none; }

@@ -1,0 +1,8 @@
+
+.shw-stepper { display: inline-flex; align-items: center; gap: var(--shw-space-xs); color: var(--shw-text-primary); font-size: var(--shw-font-size-md); }
+/* 提高优先级：覆盖微信 button 默认的 184px 宽与自动外边距 */
+.shw-stepper .shw-stepper__button { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: var(--shw-control-height-sm); height: var(--shw-control-height-sm); padding: 0; margin: 0; border: 0; border-radius: var(--shw-radius-sm); background: var(--shw-bg-secondary); color: var(--shw-text-primary); font: inherit; }
+.shw-stepper .shw-stepper__button::after { border: 0; }
+.shw-stepper .shw-stepper__button[disabled] { color: var(--shw-text-disabled); background: var(--shw-bg-disabled); }
+.shw-stepper__input { box-sizing: border-box; width: calc(var(--shw-control-height-lg) * 1.5); height: var(--shw-control-height-sm); padding: 0 var(--shw-space-xs); border: 0; border-radius: var(--shw-radius-sm); background: var(--shw-field-bg); color: inherit; font: inherit; text-align: center; }
+.shw-stepper__unit { color: var(--shw-text-secondary); }

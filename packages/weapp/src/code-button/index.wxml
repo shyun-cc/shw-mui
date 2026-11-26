@@ -1,0 +1,1 @@
+<shw-button custom-class="custom-class" custom-style="{{customStyle}}" text="{{label}}" type="{{type}}" size="{{size}}" plain="{{plain}}" round="{{round}}" block="{{block}}" disabled="{{disabled || remaining > 0}}" loading="{{loading}}" loading-text="{{loadingText}}" bind:click="send" />

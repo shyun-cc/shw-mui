@@ -1,0 +1,5 @@
+
+.shw-progress { display: flex; align-items: center; gap: var(--shw-space-sm); }
+.shw-progress__track { flex: 1; min-width: 0; overflow: hidden; border-radius: var(--shw-radius-round); background: var(--shw-bg-tertiary); }
+.shw-progress__fill { height: 100%; border-radius: inherit; background: var(--shw-primary); transition: width 0.3s; }
+.shw-progress__text { flex: none; color: var(--shw-text-secondary); font-size: var(--shw-font-size-sm); }

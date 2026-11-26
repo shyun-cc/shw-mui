@@ -1,0 +1,1 @@
+{ "component": true, "usingComponents": { "shw-status-bar": "../status-bar/index", "shw-nav-bar": "../nav-bar/index", "shw-loading-view": "../loading-view/index", "shw-empty": "../empty/index", "shw-error-view": "../error-view/index", "shw-forbidden-view": "../forbidden-view/index", "shw-feedback-host": "../feedback-host/index" } }

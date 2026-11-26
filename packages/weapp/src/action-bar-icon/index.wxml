@@ -1,0 +1,1 @@
+<button class="shw-action-bar-icon" disabled="{{disabled}}" aria-label="{{text || '操作'}}" bindtap="click"><shw-badge content="{{badge}}" dot="{{dot}}" show-zero="{{false}}"><shw-icon wx:if="{{icon}}" name="{{icon}}" custom-class="shw-action-bar-icon__icon" /></shw-badge><text wx:if="{{text}}" class="shw-action-bar-icon__text">{{text}}</text></button>

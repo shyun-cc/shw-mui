@@ -1,0 +1,1 @@
+<view class="shw-cell-group {{inset ? 'shw-cell-group--inset' : ''}} {{border ? 'shw-cell-group--border' : ''}} custom-class" style="{{customStyle}}"><view wx:if="{{title}}" class="shw-cell-group__title">{{title}}</view><view class="shw-cell-group__body"><slot /></view></view>

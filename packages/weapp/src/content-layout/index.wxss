@@ -1,0 +1,4 @@
+.shw-content-layout { display: flex; flex: 1; flex-direction: column; min-height: 0; height: 100%; }
+.shw-content-layout__header, .shw-content-layout__footer { flex: none; }
+.shw-content-layout__body { flex: 1; min-height: 0; }
+.shw-content-layout__body--scroll { overflow-y: auto; }

@@ -1,0 +1,9 @@
+.shw-filter-sheet { display: flex; flex-direction: column; max-height: var(--shw-filter-sheet-max-height, 80vh); color: var(--shw-text-primary); }
+.shw-filter-sheet__title { flex: none; padding: var(--shw-space-lg); text-align: center; font-size: var(--shw-font-size-lg); font-weight: var(--shw-font-weight-bold); }
+.shw-filter-sheet__content { min-height: 0; overflow-y: auto; padding: var(--shw-filter-sheet-padding, var(--shw-space-md) var(--shw-space-lg)); }
+/* 面板已提供内容留白：内嵌 Form 默认不再套卡片，选择器触发器加细描边；在 Form/选择器或其外层重设同名变量即可覆盖 */
+.shw-filter-sheet__content {
+  --shw-form-margin: 0; --shw-form-padding: 0; --shw-form-radius: 0; --shw-form-bg: transparent; --shw-form-shadow: none;
+}
+.shw-filter-sheet__footer { flex: none; display: flex; gap: var(--shw-space-md); padding: var(--shw-space-md) var(--shw-space-lg); border-top: 1px solid var(--shw-divider); }
+.shw-filter-sheet__button { flex: 1; min-width: 0; }

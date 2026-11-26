@@ -1,0 +1,3 @@
+.shw-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--shw-overlay-bg); opacity: 0; transition-property: opacity; }
+.shw-overlay--enter { opacity: 1; }
+.shw-overlay--leave { opacity: 0; }

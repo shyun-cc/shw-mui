@@ -1,0 +1,1 @@
+Component({ options: { virtualHost: true, styleIsolation: 'apply-shared', multipleSlots: true }, properties: { type: { type: String, value: 'info' }, title: String, description: String, useIconSlot: Boolean } })

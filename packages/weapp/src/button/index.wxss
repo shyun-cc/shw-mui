@@ -1,0 +1,67 @@
+/* 由 H5 Button 样式同源派生；根节点选择器叠加 .shw-button 以覆盖微信内置 button 样式（#30） */
+.shw-button.shw-button::after { border: 0; }
+.shw-button.shw-button {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;
+  flex: var(--shw-button-flex, initial); min-width: var(--shw-button-min-width, auto);
+  margin: 0; width: auto; height: var(--shw-control-height-md); padding: 0 var(--shw-space-lg);
+  font-size: var(--shw-font-size-md); font-weight: var(--shw-button-font-weight, var(--shw-font-weight-regular)); line-height: 1.2;
+  -webkit-font-smoothing: var(--shw-button-font-smoothing, auto);
+  border: 1px solid var(--shw-border); border-radius: var(--shw-radius);
+  background: var(--shw-surface); color: var(--shw-text-primary);
+
+  transition: background-color 0.15s, opacity 0.15s;
+}
+.shw-button.shw-button.shw-button--active { background: var(--shw-bg-tertiary); }
+.shw-button__content { display: inline-flex; align-items: center; min-width: 0; }
+.shw-button__text { min-width: 0; overflow: var(--shw-button-text-overflow, hidden); white-space: nowrap; text-overflow: ellipsis; }
+.shw-button__icon,.shw-button__loading { margin-right: var(--shw-space-xxs); }
+.shw-button__icon--right { margin: 0 0 0 var(--shw-space-xxs); }
+
+.shw-button.shw-button--large { height: var(--shw-control-height-lg); padding: 0 var(--shw-space-lg); font-size: var(--shw-font-size-lg); }
+.shw-button.shw-button--small { height: var(--shw-control-height-sm); padding: 0 var(--shw-space-sm); font-size: var(--shw-font-size-sm); }
+.shw-button.shw-button--mini { height: var(--shw-control-height-xs); padding: 0 var(--shw-space-xs); font-size: var(--shw-font-size-xs); }
+.shw-button.shw-button--block { display: flex; width: 100%; }
+.shw-button.shw-button--round { border-radius: var(--shw-radius-round); }
+.shw-button.shw-button--square { border-radius: 0; }
+
+.shw-button.shw-button--primary { background: var(--shw-primary); border-color: var(--shw-primary); color: var(--shw-text-on-primary); }
+.shw-button.shw-button--primary.shw-button--active { background: var(--shw-primary-active); border-color: var(--shw-primary-active); }
+.shw-button.shw-button--success { background: var(--shw-success); border-color: var(--shw-success); color: var(--shw-text-on-success); }
+.shw-button.shw-button--success.shw-button--active { background: var(--shw-success-active); border-color: var(--shw-success-active); }
+.shw-button.shw-button--warning { background: var(--shw-warning); border-color: var(--shw-warning); color: var(--shw-text-on-warning); }
+.shw-button.shw-button--warning.shw-button--active { background: var(--shw-warning-active); border-color: var(--shw-warning-active); }
+.shw-button.shw-button--danger { background: var(--shw-error); border-color: var(--shw-error); color: var(--shw-text-on-error); }
+.shw-button.shw-button--danger.shw-button--active { background: var(--shw-error-active); border-color: var(--shw-error-active); }
+
+.shw-button.shw-button--plain { background: var(--shw-surface); }
+.shw-button.shw-button--plain.shw-button--active { background: var(--shw-bg-tertiary); }
+.shw-button.shw-button--plain.shw-button--primary { color: var(--shw-primary); border-color: var(--shw-primary); }
+.shw-button.shw-button--plain.shw-button--success { color: var(--shw-success); border-color: var(--shw-success); }
+.shw-button.shw-button--plain.shw-button--warning { color: var(--shw-warning); border-color: var(--shw-warning); }
+.shw-button.shw-button--plain.shw-button--danger { color: var(--shw-error); border-color: var(--shw-error); }
+
+/* 禁用：保持普通态底色/边框/文字，整颗按钮以 0.5 透明度与承载背景叠加；需覆盖原生 button[disabled] 的文字色与透明度 */
+.shw-button.shw-button--disabled { opacity: 0.5; }
+.shw-button.shw-button--default.shw-button--disabled { background: var(--shw-surface); border-color: var(--shw-border); color: var(--shw-text-primary); }
+.shw-button.shw-button--primary.shw-button--disabled { background: var(--shw-primary); border-color: var(--shw-primary); color: var(--shw-text-on-primary); }
+.shw-button.shw-button--success.shw-button--disabled { background: var(--shw-success); border-color: var(--shw-success); color: var(--shw-text-on-success); }
+.shw-button.shw-button--warning.shw-button--disabled { background: var(--shw-warning); border-color: var(--shw-warning); color: var(--shw-text-on-warning); }
+.shw-button.shw-button--danger.shw-button--disabled { background: var(--shw-error); border-color: var(--shw-error); color: var(--shw-text-on-error); }
+.shw-button.shw-button--disabled .shw-button__content { color: inherit; }
+/* 实底禁用文字可单独指定（默认同普通态文字） */
+.shw-button.shw-button--primary.shw-button--disabled .shw-button__content,
+.shw-button.shw-button--success.shw-button--disabled .shw-button__content,
+.shw-button.shw-button--warning.shw-button--disabled .shw-button__content,
+.shw-button.shw-button--danger.shw-button--disabled .shw-button__content { color: var(--shw-button-disabled-blend-text, inherit); }
+.shw-button.shw-button--plain.shw-button--disabled { background: transparent; }
+.shw-button.shw-button--plain.shw-button--primary.shw-button--disabled { color: var(--shw-primary); border-color: var(--shw-primary); }
+.shw-button.shw-button--plain.shw-button--success.shw-button--disabled { color: var(--shw-success); border-color: var(--shw-success); }
+.shw-button.shw-button--plain.shw-button--warning.shw-button--disabled { color: var(--shw-warning); border-color: var(--shw-warning); }
+.shw-button.shw-button--plain.shw-button--danger.shw-button--disabled { color: var(--shw-error); border-color: var(--shw-error); }
+.shw-button.shw-button--plain.shw-button--disabled .shw-button__content { color: inherit; }
+
+/* 细边框：微信原生 button 上伪元素缩放方案不生效（#30），改用半像素边框 */
+.shw-button.shw-button--hairline { border-width: calc(1px / 2); }
+
+.shw-button--text { padding-left: var(--shw-space-xs); padding-right: var(--shw-space-xs); }
+.shw-button--text.shw-button--hairline::after { border: 0; }

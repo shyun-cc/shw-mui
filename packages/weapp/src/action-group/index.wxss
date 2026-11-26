@@ -1,0 +1,5 @@
+
+.shw-action-group { display: flex; align-items: center; width: 100%; }
+.shw-action-group__item { position: relative; flex: 1; min-width: 0; display: flex; justify-content: center; --shw-button-flex: 1; --shw-button-min-width: 0; }
+.shw-action-group__item + .shw-action-group__item { border-left: 1px solid transparent; }
+.shw-action-group__item + .shw-action-group__item::before { content: ''; position: absolute; left: -1px; top: var(--shw-action-group-divider-inset, 0); bottom: var(--shw-action-group-divider-inset, 0); width: 1px; background: var(--shw-divider); pointer-events: none; }

@@ -1,0 +1,2 @@
+@import "../list-picker/index.wxss";
+.shw-remote-picker__retry { color: var(--shw-text-secondary); }

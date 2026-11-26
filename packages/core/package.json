@@ -1,0 +1,20 @@
+{
+  "name": "@shwkj/shw-mui-core",
+  "version": "0.33.1",
+  "description": "shw-mui 平台无关纯 TS 逻辑（各端共用，不含 UI）",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test:number-keyboard": "pnpm build && node --test tests/number-keyboard.test.mjs"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3"
+  },
+  "license": "MIT"
+}

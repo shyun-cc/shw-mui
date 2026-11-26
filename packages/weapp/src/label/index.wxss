@@ -1,0 +1,3 @@
+.shw-label { color: var(--shw-text-secondary); font-size: var(--shw-font-size-md); word-break: break-all; }
+.shw-label__required { margin-right: var(--shw-space-xxs); color: var(--shw-error); }
+.shw-label__required--after { margin: 0 0 0 var(--shw-space-xxs); }

@@ -1,0 +1,1 @@
+.shw-action-bar-button { flex: 1; min-width: 0; display: flex; --shw-button-flex: 1; --shw-button-min-width: 0; }

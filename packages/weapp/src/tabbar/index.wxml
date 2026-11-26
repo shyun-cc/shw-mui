@@ -1,0 +1,18 @@
+<view
+  wx:if="{{displayItems.length}}"
+  class="shw-tabbar custom-class {{fixed ? 'shw-tabbar--fixed' : ''}} {{border ? 'shw-tabbar--border' : ''}} {{safeAreaInsetBottom ? 'shw-tabbar--safe' : ''}}"
+  style="{{fixed ? 'z-index:' + zIndex : ''}}"
+>
+  <view
+    wx:for="{{displayItems}}" wx:key="name" data-index="{{index}}" bindtap="onTap"
+    class="shw-tabbar__item {{item.name === value ? 'shw-tabbar__item--active' : ''}}"
+  >
+    <shw-badge content="{{item.badge === undefined ? '' : item.badge}}" dot="{{!!item.dot}}" max="{{99}}">
+      <view class="shw-tabbar__icon-slot">
+        <image wx:if="{{item.imageIcon}}" class="shw-tabbar__image" src="{{item.displayIcon}}" mode="aspectFit" />
+        <shw-icon wx:elif="{{item.displayIcon}}" custom-class="shw-tabbar__icon" name="{{item.displayIcon}}" />
+      </view>
+    </shw-badge>
+    <view class="shw-tabbar__text">{{item.text}}</view>
+  </view>
+</view>

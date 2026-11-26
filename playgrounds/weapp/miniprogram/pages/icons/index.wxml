@@ -1,0 +1,12 @@
+<page-meta page-style="{{themeStyle}}" />
+<shw-layout title="公共图标" lock-viewport="{{true}}" back-fallback-url="/pages/home/index">
+  <shw-content-layout>
+    <shw-search-bar value="{{keyword}}" placeholder="按图标名称搜索" bind:change="onSearch" />
+    <shw-section title="全部 {{total}} 个，当前 {{names.length}} 个">
+      <shw-grid column="{{3}}" border="{{false}}">
+        <shw-grid-item wx:for="{{names}}" wx:key="*this" icon="{{item}}" text="{{item}}" />
+      </shw-grid>
+      <shw-empty wx:if="{{!names.length}}" description="没有匹配的图标" />
+    </shw-section>
+  </shw-content-layout>
+</shw-layout>

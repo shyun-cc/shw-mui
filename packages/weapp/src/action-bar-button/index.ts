@@ -1,0 +1,1 @@
+Component({ options: { virtualHost: true, styleIsolation: 'apply-shared' }, properties: { type: { type: String, value: 'primary' }, text: String, disabled: Boolean, loading: Boolean }, methods: { click() { if (!this.properties.disabled && !this.properties.loading) this.triggerEvent('click') } } })

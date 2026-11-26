@@ -1,0 +1,40 @@
+{
+  "name": "@shwkj/shw-mui-h5",
+  "version": "0.33.1",
+  "description": "shw-mui 移动 H5 组件（Vue3 SFC）",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "LICENSE-lucide"
+  ],
+  "scripts": {
+    "build": "node ../../tools/check-style-literals.mjs src && vite build && vue-tsc -p tsconfig.json --declaration --emitDeclarationOnly --outDir dist",
+    "typecheck": "vue-tsc -p tsconfig.json --noEmit"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  },
+  "dependencies": {
+    "@shwkj/shw-mui-core": "workspace:*"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.1",
+    "typescript": "~5.9.3",
+    "vite": "^7.1.0",
+    "vue": "^3.5.22",
+    "vue-tsc": "^3.1.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./style.css": "./dist/index.css"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "license": "MIT"
+}

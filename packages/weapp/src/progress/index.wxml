@@ -1,0 +1,1 @@
+<view class="shw-progress" aria-role="progressbar" aria-valuenow="{{percent}}" aria-valuemin="0" aria-valuemax="100"><view class="shw-progress__track" style="{{trackStyle}}"><view class="shw-progress__fill" style="{{fillStyle}}" /></view><text wx:if="{{showText}}" class="shw-progress__text">{{text || percent + '%'}}</text></view>

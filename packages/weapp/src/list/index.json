@@ -1,0 +1,1 @@
+{ "component": true, "usingComponents": { "shw-loading": "../loading/index", "shw-empty": "../empty/index" } }

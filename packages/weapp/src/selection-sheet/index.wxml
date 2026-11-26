@@ -1,0 +1,34 @@
+<shw-popup show="{{show}}" position="bottom" round safe-area-inset-bottom="{{safeAreaInsetBottom}}" z-index="{{zIndex}}" portal-style="{{portalStyle}}" custom-style="background:var(--shw-selection-sheet-bg,var(--shw-surface));max-height:var(--shw-selection-sheet-max-height,80vh);overflow:hidden;{{customStyle}}" close-on-click-overlay="{{false}}" bind:clickOverlay="overlay">
+  <view class="shw-selection-sheet {{safeAreaInsetBottom ? 'shw-selection-sheet--safe' : ''}}">
+    <view class="shw-selection-sheet__handle" />
+    <view class="shw-selection-sheet__head">
+      <view class="shw-selection-sheet__heading">
+        <view class="shw-selection-sheet__title">{{title}}</view>
+        <view wx:if="{{description}}" class="shw-selection-sheet__description">{{description}}</view>
+      </view>
+      <view class="shw-selection-sheet__close" bindtap="cancel" aria-role="button" aria-label="关闭"><shw-icon name="close" /></view>
+    </view>
+    <view class="shw-selection-sheet__scroll">
+      <view class="shw-selection-sheet__options {{columns === 2 ? 'shw-selection-sheet__options--double' : ''}}">
+        <view wx:for="{{entries}}" wx:key="index" class="shw-selection-sheet__option {{item.selected ? 'shw-selection-sheet__option--selected' : ''}} {{disabled || item.disabled ? 'shw-selection-sheet__option--disabled' : ''}}" data-index="{{item.index}}" bindtap="select" aria-role="{{multiple ? 'checkbox' : 'radio'}}" aria-checked="{{item.selected}}" aria-disabled="{{disabled || item.disabled}}" aria-label="{{item.text}} {{item.subText || ''}}">
+          <view class="shw-selection-sheet__copy">
+            <view class="shw-selection-sheet__text">{{item.text}}</view>
+            <view wx:if="{{item.subText}}" class="shw-selection-sheet__subtext">{{item.subText}}</view>
+          </view>
+          <view class="shw-selection-sheet__mark {{multiple ? 'shw-selection-sheet__mark--multiple' : ''}}">
+            <shw-icon wx:if="{{multiple && item.selected}}" name="check" custom-class="shw-selection-sheet__check" />
+            <view wx:if="{{!multiple && item.selected}}" class="shw-selection-sheet__dot" />
+          </view>
+        </view>
+      </view>
+      <view wx:if="{{!entries.length}}" class="shw-selection-sheet__empty">{{emptyText}}</view>
+    </view>
+    <view wx:if="{{multiple}}" class="shw-selection-sheet__count">已选 {{draft.length}} 项</view>
+    <view class="shw-selection-sheet__footer">
+      <view class="shw-selection-sheet__actions">
+        <view class="shw-selection-sheet__button shw-selection-sheet__button--secondary {{resettable && disabled ? 'shw-selection-sheet__button--disabled' : ''}}" aria-role="button" aria-disabled="{{resettable && disabled}}" bindtap="left">{{resettable ? resetText : cancelText}}</view>
+        <view class="shw-selection-sheet__button shw-selection-sheet__button--primary {{confirmDisabled ? 'shw-selection-sheet__button--disabled' : ''}}" aria-role="button" aria-disabled="{{confirmDisabled}}" bindtap="confirm">{{confirmText}}{{multiple ? '（' + draft.length + '）' : ''}}</view>
+      </view>
+    </view>
+  </view>
+</shw-popup>

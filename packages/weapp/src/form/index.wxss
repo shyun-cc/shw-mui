@@ -1,0 +1,5 @@
+/* 整表卡片：内边距 12px 16px 18px、圆角 radius、阴影 shadow、无外边距；控件卡片带阴影，故不裁切 */
+.shw-form {
+  overflow: var(--shw-form-overflow, visible); margin: var(--shw-form-margin, 0); padding: var(--shw-form-padding, var(--shw-space-md) var(--shw-space-lg) calc(var(--shw-space) * 4.5));
+  border-radius: var(--shw-form-radius, var(--shw-radius)); background: var(--shw-form-bg, var(--shw-surface)); box-shadow: var(--shw-form-shadow, var(--shw-shadow));
+}

@@ -1,0 +1,7 @@
+<view class="shw-sortable-list">
+ <view wx:for="{{list}}" wx:key="_sortKey" class="shw-sortable-row {{dragIndex === index ? 'shw-sortable-row--dragging' : ''}} {{dragIndex >= 0 && dragIndex !== index ? 'shw-sortable-row--shifting' : ''}}" style="{{styles[index]}}" data-index="{{index}}" bindlongpress="longpress" catchtouchmove="{{!handle && dragIndex >= 0 ? 'move' : ''}}" bindtouchend="rowEnd" bindtouchcancel="rowCancel">
+  <shw-icon wx:if="{{item.icon}}" name="{{item.icon}}" custom-class="shw-sortable-row__icon" /><text class="shw-sortable-row__label">{{item.label}}</text>
+  <view wx:if="{{removeText}}" catchtouchstart="noop" catchlongpress="noop"><shw-button size="mini" type="danger" plain text="{{removeText}}" data-index="{{index}}" bind:click="remove" /></view>
+  <view wx:if="{{handle}}" class="shw-sortable-handle" aria-label="拖动排序" data-index="{{index}}" bindtouchstart="start" catchtouchmove="move" bindtouchend="end" bindtouchcancel="cancel"><shw-icon name="arrow-up" /><shw-icon name="arrow-down" /></view>
+ </view>
+</view>

@@ -1,0 +1,21 @@
+<view class="shw-region-picker {{labelInline ? 'shw-region-picker--inline' : ''}} {{disabled ? 'shw-region-picker--disabled' : ''}} custom-class">
+  <view wx:if="{{label && !labelInline}}" class="shw-region-picker__label">{{label}}</view>
+  <view class="shw-region-picker__trigger" bindtap="open">
+    <text wx:if="{{label && labelInline}}" class="shw-region-picker__inline-label">{{label}}</text>
+    <text class="shw-region-picker__value {{display ? '' : 'shw-region-picker__value--placeholder'}}">{{display || placeholder}}</text>
+    <view wx:if="{{clearable && display && !disabled && !loading}}" class="shw-region-picker__icon" catchtap="clear"><shw-icon name="clear" /></view>
+    <view class="shw-region-picker__icon"><shw-icon name="{{arrowIcon}}" custom-class="shw-region-picker__arrow" /></view>
+  </view>
+  <shw-popup portal-style="{{portalStyle}}" custom-style="--shw-surface: var(--shw-surface-elevated)" show="{{show}}" position="bottom" round safe-area-inset-bottom="{{true}}" z-index="{{zIndex}}" bind:close="onClose">
+    <view class="shw-list-picker__panel">
+      <view class="shw-list-picker__head">{{title}}</view>
+      <view wx:if="{{loading}}" class="shw-region-picker__state" aria-role="status"><shw-loading />加载中</view>
+      <view wx:elif="{{!columns.length}}" class="shw-region-picker__state" aria-role="status">{{emptyText}}</view>
+      <shw-picker wx:elif="{{show}}" option-marquee="{{true}}" columns="{{columns}}" value="{{draftValues}}" readonly="{{disabled}}" show-toolbar="{{false}}" visible-option-num="{{6}}" column-labels="{{['第一级地址', '第二级地址', '第三级地址']}}" bind:change="onPickerChange" />
+      <view class="shw-list-picker__footer">
+        <shw-button custom-class="shw-list-picker__btn shw-list-picker__btn--cancel" text="取消" bind:click="onClose" />
+        <shw-button custom-class="shw-list-picker__btn" type="primary" text="确定" disabled="{{disabled || loading || !draftValues.length}}" bind:click="confirm" />
+      </view>
+    </view>
+  </shw-popup>
+</view>

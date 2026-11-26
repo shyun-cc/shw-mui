@@ -1,0 +1,32 @@
+<view class="shw-list-picker {{labelInline ? 'shw-list-picker--inline' : ''}} shw-list-picker--card {{disabled ? 'shw-list-picker--disabled' : ''}} shw-range-calendar custom-class">
+  <view wx:if="{{trigger !== 'none' && label && !labelInline}}" class="shw-list-picker__label">{{label}}</view>
+  <view wx:if="{{trigger !== 'none'}}" class="shw-list-picker__trigger" bindtap="open">
+    <text wx:if="{{label && labelInline}}" class="shw-list-picker__inline-label">{{label}}</text>
+    <view class="shw-list-picker__value shw-range-calendar__value">
+      <text class="shw-range-calendar__part {{value.start ? '' : 'shw-list-picker__value--placeholder'}}">{{value.start || startPlaceholder}}</text>
+      <text class="shw-range-calendar__sep">{{separator}}</text>
+      <text class="shw-range-calendar__part {{value.end ? '' : 'shw-list-picker__value--placeholder'}}">{{value.end || endPlaceholder}}</text>
+    </view>
+    <view wx:if="{{clearable && (value.start || value.end) && !disabled}}" class="shw-list-picker__icon shw-list-picker__clear" catchtap="clear"><shw-icon name="close" /></view>
+    <view wx:else class="shw-list-picker__icon"><shw-icon name="{{arrowIcon}}" custom-class="shw-list-picker__arrow" /></view>
+  </view>
+  <shw-popup portal-style="{{portalStyle}}" custom-style="--shw-surface: var(--shw-surface-elevated)" show="{{show}}" position="bottom" round z-index="{{zIndex}}" bind:close="onClose">
+    <slot name="header" />
+    <view class="shw-list-picker__panel">
+      <view class="shw-list-picker__head">{{title}}</view>
+      <view wx:if="{{showPresets}}" class="shw-range-calendar__presets">
+        <view wx:for="{{presetLabels}}" wx:key="index" class="shw-range-calendar__preset" hover-class="shw-range-calendar__preset--active" data-index="{{index}}" bindtap="onPreset"><text class="shw-range-calendar__preset-text">{{item}}</text></view>
+      </view>
+      <shw-calendar-panel id="panel" day-info="{{dayInfo}}" range-start-text="{{rangeStartText}}" range-end-text="{{rangeEndText}}" range-start="{{temp.start}}" range-end="{{temp.end}}" selected="{{temp.end}}" min-date="{{minDate}}" max-date="{{maxDate}}" bind:select="onSelect" />
+      <view class="shw-range-calendar__status">
+        <text wx:if="{{!temp.start}}">请选择开始日期</text>
+        <text wx:elif="{{!temp.end}}">请选择结束日期</text>
+        <text wx:else>{{temp.start}} {{separator}} {{temp.end}}</text>
+      </view>
+      <view class="shw-list-picker__footer">
+        <shw-button custom-class="shw-list-picker__btn shw-list-picker__btn--cancel" text="取消" bind:click="onClose" />
+        <shw-button custom-class="shw-list-picker__btn" type="primary" text="确定" disabled="{{!temp.start || !temp.end}}" bind:click="confirm" />
+      </view>
+    </view>
+  </shw-popup>
+</view>

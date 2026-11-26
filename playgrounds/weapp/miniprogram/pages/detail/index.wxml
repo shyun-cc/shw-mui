@@ -1,0 +1,42 @@
+<page-meta page-style="{{themeStyle}}" />
+<shw-layout title="楼栋详情" lock-viewport="{{true}}" back-fallback-url="/pages/list/index">
+  <shw-content-layout use-footer-slot="{{true}}">
+    <view class="pg-detail">
+      <shw-section title="基本信息">
+        <shw-cell title="楼栋名称" value="{{detail.name}}" />
+        <shw-cell title="楼栋编码" value="{{detail.code}}" copyable />
+        <shw-cell title="所属房东" value="{{detail.landlord}}" />
+        <shw-cell title="品牌分组" value="{{detail.brand}}" />
+        <shw-cell title="地址" value="{{detail.address}}" />
+        <shw-cell title="状态" border="{{false}}" use-value-slot><shw-tag slot="value" dot round type="{{detail.status === 1 ? 'success' : 'default'}}">{{detail.status === 1 ? '已启用' : '已禁用'}}</shw-tag></shw-cell>
+      </shw-section>
+
+      <view class="pg-detail__tabs"><shw-radio-group type="button" columns="{{tabs.length}}" options="{{tabs}}" value="{{tab}}" bind:change="onTab" /></view>
+
+      <shw-section wx:if="{{tab === 'floors'}}">
+        <view class="pg-detail__notice"><shw-notice-bar wrapable text="楼层按楼层号从高到低排列，点击展开查看房间。" /></view>
+        <shw-collapse accordion value="{{opened}}" bind:change="onOpen">
+          <shw-collapse-item wx:for="{{floors}}" wx:key="name" name="{{item.name}}" title="{{item.name}}" value="{{item.rooms}} 间">
+            <shw-cell wx:for="{{item.list}}" wx:for-item="room" wx:key="*this" title="{{room}}" value="空置" border="{{false}}" />
+          </shw-collapse-item>
+        </shw-collapse>
+      </shw-section>
+      <shw-section wx:else>
+        <shw-empty description="暂无操作记录" />
+      </shw-section>
+    </view>
+
+    <shw-submit-bar slot="footer" use-slot="{{true}}">
+      <shw-button type="primary" round icon="edit" text="编辑" bind:click="toEdit" />
+      <shw-button type="primary" round icon="key-round" text="重置密码" bind:click="openDialog" />
+      <shw-more-menu items="{{moreMenuItems}}" bind:select="onMoreMenuSelect" bind:cancel="onMoreMenuCancel" />
+    </shw-submit-bar>
+  </shw-content-layout>
+
+  <shw-dialog show="{{dialog}}" title="重置密码" custom-footer bind:close="closeDialog">
+    <view class="pg-detail__dialog">确认重置该账号的登录密码？重置后原密码立即失效。</view>
+    <shw-button slot="footer" text="取消" bind:click="closeDialog" />
+    <shw-button slot="footer" type="primary" text="确认重置" bind:click="closeDialog" />
+  </shw-dialog>
+</shw-layout>
+<shw-feedback-host />

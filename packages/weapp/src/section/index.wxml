@@ -1,0 +1,7 @@
+<view class="shw-section {{full ? 'shw-section--full' : ''}} {{card ? 'shw-section--card' : ''}} custom-class">
+  <view wx:if="{{title || useHeadSlot}}" class="shw-section__head">
+    <view class="shw-section__title">{{title}}<slot name="title" /></view>
+    <view class="shw-section__extra"><slot name="extra" /></view>
+  </view>
+  <view class="shw-section__body"><slot wx:if="{{useNoticeSlot}}" name="notice" /><shw-notice-bar wx:elif="{{notice}}" text="{{notice}}" wrapable /><slot /></view>
+</view>

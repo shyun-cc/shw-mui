@@ -1,0 +1,22 @@
+<view class="shw-search-bar custom-class {{disabled ? 'shw-search-bar--disabled' : ''}}" style="{{background ? 'background:' + background : ''}}" bindtap="click">
+  <view class="shw-search-bar__left" catchtap="noop"><slot name="left" /></view>
+  <view class="shw-search-bar__field">
+    <shw-icon name="search" custom-class="shw-search-bar__icon" />
+    <view wx:if="{{readonly}}" class="shw-search-bar__input shw-search-bar__readonly {{!value ? 'shw-search-bar__readonly--placeholder' : ''}}">{{value || placeholder}}</view>
+    <input wx:else
+      class="shw-search-bar__input" placeholder-class="shw-search-bar__placeholder" confirm-type="search"
+      value="{{value}}" placeholder="{{placeholder}}" disabled="{{disabled}}" maxlength="{{maxlength}}" focus="{{focused}}"
+      bindinput="onInput" bindfocus="onFocus" bindblur="onBlur" bindconfirm="onConfirm"
+    />
+    <view wx:if="{{!readonly && value && !disabled && (clearTrigger !== 'focus' || focused)}}" class="shw-search-bar__clear" catchtap="clear"><shw-icon name="{{clearIcon}}" /></view>
+    <shw-button
+      wx:if="{{!readonly && showSearchButton && searchButtonPosition !== 'outside'}}" custom-class="shw-search-bar__button" type="primary" size="small" round="{{searchButtonRound}}"
+      text="{{searchButtonText}}" disabled="{{disabled}}" bind:click="search"
+    />
+  </view>
+  <view wx:if="{{!readonly && showSearchButton && searchButtonPosition === 'outside'}}" class="shw-search-bar__outside" catchtap="noop"><shw-button
+    custom-class="shw-search-bar__button" type="primary" size="small" round="{{searchButtonRound}}"
+    text="{{searchButtonText}}" disabled="{{disabled}}" bind:click="search"
+  /></view>
+  <view wx:if="{{showAction || useActionSlot}}" catchtap="noop"><slot wx:if="{{useActionSlot}}" name="action" /><view wx:elif="{{showAction}}" class="shw-search-bar__action" bindtap="cancel">{{actionText}}</view></view>
+</view>

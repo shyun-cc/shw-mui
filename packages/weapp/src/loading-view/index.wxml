@@ -1,0 +1,1 @@
+<view class="shw-status-view"><shw-loading vertical>{{message}}</shw-loading></view>
