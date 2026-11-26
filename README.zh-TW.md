@@ -1,6 +1,6 @@
 # shw-mui
 
-[English](./README.md) | [简体中文](./README.zh-CN.md) | 繁體中文
+[简体中文](./README.md) | [English](./README.en.md) | 繁體中文
 
 移動端 UI 元件庫，包括面向 H5 的 Vue 3 元件和原生微信小程式元件。TypeScript 核心包提供兩端共用的邏輯。
 
